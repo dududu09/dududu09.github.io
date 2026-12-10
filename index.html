@@ -409,6 +409,840 @@
 @media(max-width:900px){#home-view #featured .project-art,#home-view #featured .project-art.workstation-art,#home-view #featured .project-art.skills-cover{height:245px!important}.skills-cover-caption{left:16px;top:12px}.skills-count{font-size:39px}}
 @media(max-width:620px){#home-view #featured .featured{grid-template-columns:1fr}#home-view #featured .project-art,#home-view #featured .project-art.workstation-art,#home-view #featured .project-art.skills-cover{height:225px!important}.site-header .brand{font-size:15px;letter-spacing:.12em}.navlinks{gap:10px;font-size:10px}#home-view .contact-section{padding:40px 0 28px}#home-view .contact-grid{grid-template-columns:1fr;gap:22px}#home-view .contact-link{font-size:13px}#home-view .cl-label{min-width:48px}.original-footer .footer-inner{flex-direction:row;gap:12px}.site-footer.original-footer{padding:20px 19px 28px}}
 @media(prefers-reduced-motion:reduce){#home-view .hero-title-line,#home-view .polaroid,#home-view .note{transition:none}#home-view .hero-title-line:hover{transform:none}#home-view .polaroid:hover{transform:rotate(var(--photo-angle))}#home-view .note:hover{transform:rotate(-6deg)}}
+</style><style>
+@font-face{
+  font-display: swap;
+  font-family: 'Space Mono';
+  font-style: normal;
+  font-weight: 400;
+  src: url(portfolio-font-1.ttf);
+}
+@font-face{
+  font-display: swap;
+  font-family: 'EB Garamond';
+  font-style: normal;
+  font-weight: 400;
+  src: url(portfolio-font-2.ttf);
+}
+#legacy-experience-view{
+  --bg:#f5f2ec;--bg2:#ede9e0;--line:#ddd8cc;
+  --ink:#2c2924;--ink2:#6b6356;--ink3:#a89f8c;
+  --blue:#3a6ea5;--blue-light:#dce8f5;
+  --red:#c84040;--yellow:#f5f0c2;--yellow-dark:#8a7c2a;
+  --green:#2a7a48;--tan:#c8b89a;--tan-light:#f0ebe0;
+  --max-w:960px;
+}
+#legacy-experience-view *{margin:0;padding:0;box-sizing:border-box;}
+#legacy-experience-view{scroll-behavior:smooth;}
+#legacy-experience-view{
+  background:var(--bg);
+  background-image:repeating-linear-gradient(transparent,transparent 27px,var(--line) 28px);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:-apple-system,'Helvetica Neue',sans-serif;
+  font-size:15px;line-height:1.6;overflow-x:hidden;
+}
+#legacy-experience-view .container{max-width:var(--max-w);margin:0 auto;padding:0 32px;}
+#legacy-experience-view nav{position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(245,242,236,.93);backdrop-filter:blur(10px);
+  border-bottom:.5px solid var(--line);height:56px;}
+#legacy-experience-view .nav-inner{max-width:var(--max-w);margin:0 auto;padding:0 32px;height:56px;
+  display:flex;align-items:center;justify-content:space-between;}
+#legacy-experience-view .nav-logo{font-family:'Space Mono',monospace;font-size:15px;letter-spacing:.12em;
+  font-weight:700;color:var(--ink);cursor:pointer;transition:opacity .2s;}
+#legacy-experience-view .nav-logo:hover{opacity:.6;}
+#legacy-experience-view .nav-links{display:flex;gap:28px;list-style:none;}
+#legacy-experience-view .nav-links a{font-size:15px;color:var(--ink2);text-decoration:none;letter-spacing:.04em;
+  padding:4px 0;border-bottom:1px solid transparent;
+  transition:color .2s,border-color .2s;cursor:pointer;}
+#legacy-experience-view .nav-links a:hover{color:var(--ink);border-bottom-color:var(--tan);}
+#legacy-experience-view .nav-hamburger{display:none;background:none;border:none;cursor:pointer;padding:8px;
+  flex-direction:column;gap:5px;z-index:210;}
+#legacy-experience-view .nav-hamburger span{display:block;width:22px;height:1.5px;background:var(--ink);
+  transition:transform .3s,opacity .3s;}
+#legacy-experience-view .nav-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+#legacy-experience-view .nav-hamburger.open span:nth-child(2){opacity:0;}
+#legacy-experience-view .nav-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+#legacy-experience-view .page{display:none;}
+#legacy-experience-view .page.active{display:block;}
+#legacy-experience-view .hero{min-height:100vh;padding-top:56px;display:flex;align-items:center;}
+#legacy-experience-view .hero-inner{
+  max-width:var(--max-w);margin:0 auto;
+  padding:32px 32px 48px;
+  display:grid;grid-template-columns:1fr 300px;gap:48px;
+  align-items:center;width:100%;position:relative;
+}
+#legacy-experience-view .hero-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink3);margin-bottom:22px;
+  display:flex;align-items:center;gap:8px;}
+#legacy-experience-view .hero-eyebrow::before{content:'✦';font-size:11px;}
+#legacy-experience-view .hero-title{font-family:'EB Garamond',serif;font-size:clamp(32px,4.5vw,56px);
+  font-weight:400;line-height:1.2;color:var(--ink);margin-bottom:12px;}
+#legacy-experience-view .hero-title-en{font-family:'EB Garamond',serif;font-size:clamp(14px,1.5vw,18px);
+  font-style:italic;color:var(--ink2);line-height:1.6;margin-bottom:32px;}
+#legacy-experience-view .hero-bio{display:flex;flex-direction:column;gap:9px;}
+#legacy-experience-view .bio-row{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2);}
+#legacy-experience-view .bio-dot{width:5px;height:5px;border-radius:50%;background:var(--tan);flex-shrink:0;}
+#legacy-experience-view .sticker-cluster{
+  position:relative;height:340px;
+  display:flex;align-items:center;justify-content:center;
+}
+#legacy-experience-view .sticker{position:absolute;pointer-events:none;}
+#legacy-experience-view .s-note{background:var(--yellow);border-radius:4px;padding:10px 14px;
+  font-family:'Space Mono',monospace;font-size:11px;color:var(--yellow-dark);
+  line-height:1.5;box-shadow:2px 3px 0 rgba(0,0,0,.07);}
+#legacy-experience-view .polaroid-frame{
+  background:#fff;
+  padding:12px 12px 36px;
+  box-shadow:0 8px 32px rgba(44,41,36,.18),0 2px 8px rgba(44,41,36,.1);
+  transform:rotate(-2.5deg);
+  width:210px;flex-shrink:0;
+  position:relative;
+}
+#legacy-experience-view .polaroid-inner{width:100%;aspect-ratio:3/4;overflow:hidden;background:#ddd5c8;position:relative;}
+#legacy-experience-view .polaroid-inner img{width:100%;height:100%;object-fit:cover;display:block;}
+#legacy-experience-view .polaroid-caption{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:6px 12px 8px;
+  font-family:'Space Mono',monospace;font-size:11px;
+  color:var(--ink3);letter-spacing:.08em;text-align:center;
+}
+#legacy-experience-view .sec-header{display:flex;align-items:center;gap:14px;padding:72px 0 28px;}
+#legacy-experience-view .sec-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--ink3);white-space:nowrap;}
+#legacy-experience-view .sec-label::before{content:'* ';}
+#legacy-experience-view .sec-divider{flex:1;height:.5px;background:var(--line);}
+#legacy-experience-view .works-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding-bottom:72px;}
+#legacy-experience-view .work-card{background:var(--bg2);border:.5px solid var(--line);border-radius:12px;
+  overflow:hidden;cursor:pointer;display:block;
+  transition:transform .3s cubic-bezier(.22,.68,0,1.2),box-shadow .3s;}
+#legacy-experience-view .work-card:hover{transform:translateY(-4px) rotate(-.3deg);box-shadow:0 12px 32px rgba(44,41,36,.1);}
+#legacy-experience-view .work-card:active{transform:translateY(-1px) scale(.99);transition:transform .1s;}
+#legacy-experience-view .work-card-img{width:100%;height:240px;background:var(--line);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;border-bottom:.5px solid var(--line);}
+#legacy-experience-view .img-placeholder{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase;}
+#legacy-experience-view .work-card-body{padding:24px 28px 28px;position:relative;}
+#legacy-experience-view .work-num{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.15em;color:var(--ink3);margin-bottom:8px;}
+#legacy-experience-view .work-title{font-family:'EB Garamond',serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:6px;line-height:1.1;}
+#legacy-experience-view .work-sub{font-size:15px;color:var(--ink2);}
+#legacy-experience-view .work-arrow{position:absolute;bottom:24px;right:24px;width:30px;height:30px;border-radius:50%;
+  border:.5px solid var(--line);display:flex;align-items:center;justify-content:center;
+  font-size:15px;color:var(--ink2);
+  transition:transform .3s cubic-bezier(.22,.68,0,1.2),background .2s,color .2s,border-color .2s;}
+#legacy-experience-view .work-card:hover .work-arrow{transform:rotate(45deg);background:var(--ink);color:var(--bg);border-color:var(--ink);}
+#legacy-experience-view .pinboard{
+  position: relative;
+  width: 100%;
+  height: 500px;
+  margin-bottom: 72px;
+  border-radius: 12px;
+  overflow: visible;
+  
+  background: #ede9e0;
+  border: none;
+}
+#legacy-experience-view .pb-photo{
+  position: absolute;
+  cursor: pointer;
+  transition: transform .35s cubic-bezier(.22,.68,0,1.2), z-index 0s, filter .3s;
+  filter: drop-shadow(2px 4px 12px rgba(44,41,36,.18));
+}
+#legacy-experience-view .pb-photo:hover{
+  z-index: 10;
+  filter: drop-shadow(4px 8px 20px rgba(44,41,36,.28));
+}
+#legacy-experience-view .pb-polaroid{
+  background: #fff;
+  padding: 8px 8px 28px;
+  position: relative;
+}
+#legacy-experience-view .pb-img{
+  background: var(--bg2);
+  border: .5px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Space Mono', monospace;
+  ffont-size:11px;
+  color: var(--ink3);
+  letter-spacing: .08em;
+}
+#legacy-experience-view .pb-clip-img{
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  width: 52px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,.25));
+}
+#legacy-experience-view .pb-clip-wrap{
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 4px;
+}
+#legacy-experience-view .pb-name{
+  position: absolute;
+  font-family: 'EB Garamond', serif;
+  ffont-size:15px;
+  color: var(--blue);
+  letter-spacing: .04em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+#legacy-experience-view .pb-name::after{
+  content: attr(data-arrow);
+  display: block;
+  ffont-size:15px;
+  line-height: 1;
+  color: var(--blue);
+  transform: scaleX(-1);
+  display: inline-block;
+  margin-left: 4px;
+}
+#legacy-experience-view .pb-sub{
+  font-family: 'Space Mono', monospace;
+  ffont-size:11px;
+  color: var(--ink3);
+  letter-spacing: .06em;
+  display: block;
+  margin-top: 2px;
+}
+@media(max-width:680px){#legacy-experience-view .pinboard{ height: 580px; }}
+#legacy-experience-view .contact-section{border-top:.5px solid var(--line);padding:64px 0 48px;}
+#legacy-experience-view .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+#legacy-experience-view .contact-h2{font-family:'EB Garamond',serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:10px;}
+#legacy-experience-view .contact-sub{font-size:15px;color:var(--ink2);line-height:1.7;margin-bottom:20px;}
+#legacy-experience-view .contact-stickers{display:flex;gap:10px;flex-wrap:wrap;}
+#legacy-experience-view .contact-links{display:flex;flex-direction:column;}
+#legacy-experience-view .contact-link{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--ink);
+  border-bottom:.5px solid var(--line);padding:14px 0;text-decoration:none;
+  transition:color .2s,padding-left .2s;}
+#legacy-experience-view .contact-link:hover{color:var(--blue);padding-left:8px;}
+#legacy-experience-view .cl-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase;min-width:72px;}
+#legacy-experience-view .footer-bar{border-top:.5px solid var(--line);padding-top:20px;margin-top:48px;
+  display:flex;justify-content:space-between;align-items:center;}
+#legacy-experience-view .footer-text{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink3);}
+#legacy-experience-view .detail-hero{padding-top:56px;border-bottom:.5px solid var(--line);}
+#legacy-experience-view .detail-hero-inner{max-width:var(--max-w);margin:0 auto;padding:48px 32px 44px;position:relative;}
+#legacy-experience-view .back-btn{font-family:'Space Mono',monospace;font-size:15px;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ink2);background:none;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:10px;margin-bottom:36px;
+  transition:color .2s,gap .2s;padding:0;font-weight:700;}
+#legacy-experience-view .back-btn:hover{color:var(--ink);gap:14px;}
+#legacy-experience-view .back-arrow{font-size:26px;line-height:1;}
+#legacy-experience-view .detail-title{font-family:'EB Garamond',serif;font-size:clamp(38px,6vw,72px);
+  font-weight:400;line-height:1;color:var(--ink);margin-bottom:20px;}
+#legacy-experience-view .detail-subtitle-small{font-size:.42em;color:var(--ink2);margin-left:14px;vertical-align:middle;}
+#legacy-experience-view .detail-quote{
+  font-family:'EB Garamond',serif;font-size:15px;font-style:normal;color:var(--ink2);
+  max-width:100%;
+  line-height:1.65;margin-bottom:28px;
+  padding-left:18px;border-left:2px solid var(--tan);
+}
+@media(max-width:680px){#legacy-experience-view .detail-quote{font-size:15px;white-space:normal;}}
+#legacy-experience-view .meta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;}
+#legacy-experience-view .meta-pill{font-size:15px;font-family:'Space Mono',monospace;color:var(--ink2);background:var(--bg2);
+  border:.5px solid var(--line);border-radius:20px;padding:4px 14px;letter-spacing:.03em;}
+#legacy-experience-view .meta-date{
+  font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.06em;
+  background:#f2c8cc;color:#7a3040;
+  border-radius:4px;padding:4px 12px;
+  display:inline-flex;align-items:center;gap:6px;
+}
+#legacy-experience-view .meta-date::before{
+  content:'';
+  display:inline-block;
+  width:13px;height:13px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Ccircle cx='8' cy='8' r='6.5' stroke='%237a3040' stroke-width='1.5'/%3E%3Cpath d='M8 5v3.5l2 1.5' stroke='%237a3040' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size:contain;background-repeat:no-repeat;
+  flex-shrink:0;
+}
+#legacy-experience-view .hero-sticker-r{position:absolute;right:0;top:40px;display:flex;flex-direction:column;gap:14px;align-items:flex-end;}
+#legacy-experience-view .detail-body{padding:0 0 80px;}
+#legacy-experience-view .detail-section{border-bottom:.5px solid var(--line);padding:48px 0;}
+#legacy-experience-view .detail-section:last-child{border-bottom:none;}
+#legacy-experience-view .detail-section-inner{max-width:var(--max-w);margin:0 auto;padding:0 32px;
+  display:grid;grid-template-columns:140px 1fr;gap:40px;align-items:start;}
+#legacy-experience-view .sec-num{
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  padding-top:2px;
+}
+#legacy-experience-view .sec-num-circle{
+  width:38px;height:38px;border-radius:50%;
+  border:1.5px solid var(--ink2);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Space Mono',monospace;font-size:15px;font-weight:700;color:var(--ink2);
+  flex-shrink:0;
+}
+#legacy-experience-view .sec-num-label{
+  font-family:'Space Mono',monospace;font-size:15px;letter-spacing:.06em;
+  color:var(--ink2);text-align:center;line-height:1.4;font-weight:700;
+}
+#legacy-experience-view .sec-title{font-family:'EB Garamond',serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:14px;}
+#legacy-experience-view .sec-body{font-size:15px;color:var(--ink2);line-height:1.8;}
+#legacy-experience-view .cat-cards{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;}
+#legacy-experience-view .cat-card{background:var(--bg);border:.5px solid var(--line);border-radius:8px;padding:12px 18px;
+  font-size:15px;font-weight:500;
+  transition:transform .25s cubic-bezier(.22,.68,0,1.2),box-shadow .25s;cursor:default;}
+#legacy-experience-view .cat-card:hover{transform:translateY(-3px) rotate(-1deg);box-shadow:0 6px 16px rgba(0,0,0,.07);}
+#legacy-experience-view .cat-card::before{content:attr(data-num);display:block;font-family:'Space Mono',monospace;
+  font-size:11px;color:var(--ink3);margin-bottom:4px;letter-spacing:.1em;}
+#legacy-experience-view .metric-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;}
+#legacy-experience-view .metric-tag{font-family:'Space Mono',monospace;font-size:11px;color:var(--blue);
+  background:var(--blue-light);border-radius:4px;padding:4px 10px;letter-spacing:.03em;}
+#legacy-experience-view .process-flow-v2{
+  display:flex;align-items:stretch;gap:0;margin-top:20px;
+}
+#legacy-experience-view .pf-step{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  padding:20px 10px 16px;
+  background:var(--bg2);
+  border:.5px solid var(--line);
+  border-right:none;
+  position:relative;
+  transition:background .2s;
+}
+#legacy-experience-view .pf-step:last-child{border-right:.5px solid var(--line);}
+#legacy-experience-view .pf-step:hover{background:var(--tan-light);}
+#legacy-experience-view .pf-step-num{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--ink);color:var(--bg);
+  font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:10px;flex-shrink:0;
+}
+#legacy-experience-view .pf-step-label{font-size:15px;font-weight:500;color:var(--ink);text-align:center;}
+#legacy-experience-view .pf-connector{
+  display:flex;align-items:center;
+  color:var(--tan);font-size:22px;padding:0 4px;
+  align-self:center;flex-shrink:0;
+  font-weight:300;line-height:1;
+}
+#legacy-experience-view .stat-before-after{
+  display:flex;align-items:center;gap:0;
+  margin-top:24px;
+  border:.5px solid var(--line);border-radius:12px;
+  overflow:hidden;
+}
+#legacy-experience-view .stat-panel{
+  flex:1;padding:24px 20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+#legacy-experience-view .stat-panel.before{background:var(--bg2);}
+#legacy-experience-view .stat-panel.after{background:var(--ink);}
+#legacy-experience-view .stat-label-small{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;
+  text-transform:uppercase;margin-bottom:8px;}
+#legacy-experience-view .stat-panel.before .stat-label-small{color:var(--ink3);}
+#legacy-experience-view .stat-panel.after .stat-label-small{color:rgba(255,255,255,.5);}
+#legacy-experience-view .stat-big-num{font-family:'EB Garamond',serif;font-size:52px;font-weight:400;line-height:1;}
+#legacy-experience-view .stat-panel.before .stat-big-num{color:var(--ink3);}
+#legacy-experience-view .stat-panel.after .stat-big-num{color:#fff;}
+#legacy-experience-view .stat-sub-text{font-size:15px;margin-top:4px;}
+#legacy-experience-view .stat-panel.before .stat-sub-text{color:var(--ink3);}
+#legacy-experience-view .stat-panel.after .stat-sub-text{color:rgba(255,255,255,.6);}
+#legacy-experience-view .stat-divider{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:0 16px;
+}
+#legacy-experience-view .stat-arrow-icon{font-size:22px;color:var(--tan);}
+#legacy-experience-view .stat-growth-badge{
+  margin-top:8px;
+  background:none;
+  border:none;
+  padding:0;
+  border-radius:0;
+  color:var(--tan);
+  font-family:'Space Mono',monospace;font-size:11px;font-weight:700;
+  white-space:nowrap;
+}
+#legacy-experience-view .result-subs{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;}
+#legacy-experience-view .result-sub{background:var(--yellow);border-radius:6px;padding:9px 16px;
+  font-size:15px;color:var(--yellow-dark);font-weight:500;}
+#legacy-experience-view .kr-bar-chart{display:flex;flex-direction:column;gap:20px;margin-top:16px;}
+#legacy-experience-view .kr-bar-row{}
+#legacy-experience-view .kr-bar-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;}
+#legacy-experience-view .kr-bar-name{font-size:15px;color:var(--ink);font-weight:500;}
+#legacy-experience-view .kr-bar-nums{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink2);}
+#legacy-experience-view .kr-bar-track{height:10px;background:var(--line);border-radius:5px;overflow:hidden;position:relative;}
+#legacy-experience-view .kr-bar-before{height:100%;background:var(--ink3);border-radius:5px;position:absolute;left:0;top:0;width:0;transition:width 1s ease;}
+#legacy-experience-view .kr-bar-after{height:100%;background:var(--green);border-radius:5px;position:absolute;left:0;top:0;width:0;transition:width 1.2s .2s cubic-bezier(.4,0,.2,1);}
+#legacy-experience-view .kr-bar-badges{display:flex;gap:6px;margin-top:6px;}
+#legacy-experience-view .badge-growth{background:var(--yellow);color:var(--yellow-dark);
+  font-family:'Space Mono',monospace;font-size:11px;font-weight:700;padding:2px 7px;border-radius:3px;}
+#legacy-experience-view .badge-repost{background:var(--blue-light);color:var(--blue);font-size:11px;font-weight:500;padding:2px 7px;border-radius:3px;}
+#legacy-experience-view .kr-stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:0;}
+#legacy-experience-view .kr-stat-card{background:var(--bg2);border:.5px solid var(--line);border-radius:10px;padding:20px 18px;}
+#legacy-experience-view .kr-stat-eyebrow{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px;}
+#legacy-experience-view .kr-stat-num{font-family:'EB Garamond',serif;font-size:44px;font-weight:400;line-height:1;margin-bottom:4px;}
+#legacy-experience-view .kr-stat-num.green{color:var(--green);}
+#legacy-experience-view .kr-stat-num.blue{color:var(--blue);}
+#legacy-experience-view .kr-stat-unit{font-size:22px;}
+#legacy-experience-view .kr-stat-from{font-size:11px;color:var(--ink3);margin-bottom:12px;font-family:'Space Mono',monospace;letter-spacing:.04em;}
+#legacy-experience-view .kr-stat-bar-wrap{position:relative;}
+#legacy-experience-view .kr-stat-bar-track{height:8px;background:var(--line);border-radius:4px;overflow:hidden;position:relative;}
+#legacy-experience-view .kr-stat-bar-fill{height:100%;border-radius:4px;position:absolute;left:0;top:0;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1);}
+#legacy-experience-view .kr-stat-bar-fill.green{background:var(--green);}
+#legacy-experience-view .kr-stat-bar-fill.blue{background:var(--blue);}
+#legacy-experience-view .kr-stat-bar-base{height:100%;background:var(--ink3);border-radius:4px;position:absolute;left:0;top:0;}
+#legacy-experience-view .kr-stat-bar-label{font-size:11px;color:var(--ink3);margin-top:3px;font-family:'Space Mono',monospace;}
+@media(max-width:680px){#legacy-experience-view .kr-stat-row{grid-template-columns:1fr;}}
+#legacy-experience-view .kr-charts{display:flex;flex-direction:column;gap:0;position:relative;z-index:1;}
+#legacy-experience-view .kr-chart-item{padding:14px 0;border-bottom:.5px solid var(--line);}
+#legacy-experience-view .kr-chart-item:last-child{border-bottom:none;}
+#legacy-experience-view .kr-chart-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+#legacy-experience-view .kr-chart-title{font-family:'EB Garamond',serif;font-size:15px;color:var(--ink);}
+#legacy-experience-view .kr-chart-mult{font-family:'Space Mono',monospace;font-size:11px;font-weight:700;color:#c85a72;}
+#legacy-experience-view .kr-chart-mult.blue{color:#3a6ea5;}
+#legacy-experience-view .kr-bar-pair{display:flex;flex-direction:column;gap:5px;}
+#legacy-experience-view .kr-bar-row-item{display:flex;align-items:center;gap:8px;}
+#legacy-experience-view .kr-bar-row-label{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink3);width:28px;flex-shrink:0;text-align:right;}
+#legacy-experience-view .kr-bar-track-h{flex:1;height:8px;background:var(--line);border-radius:4px;overflow:hidden;}
+#legacy-experience-view .kr-bar-fill-h{height:100%;border-radius:4px;width:0;transition:width 1.3s cubic-bezier(.4,0,.2,1);}
+#legacy-experience-view .kr-bar-fill-h.before{background:var(--ink3);}
+#legacy-experience-view .kr-bar-fill-h.after{background:var(--green);}
+#legacy-experience-view .kr-bar-fill-h.single{background:var(--blue);}
+#legacy-experience-view .kr-bar-val{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink2);width:60px;flex-shrink:0;}
+#legacy-experience-view .kr-chart-tags{display:flex;gap:6px;margin-top:8px;}
+#legacy-experience-view .kr-result-wrap{
+  position:relative;
+  display:flex;
+  justify-content:center;
+}
+#legacy-experience-view .kr-result-wrap .mac-body{}
+#legacy-experience-view .kr-new-grid{display:grid;grid-template-columns:2fr 3.97fr;gap:32px;width:100%;position:relative;z-index:1;}
+#legacy-experience-view .kr-new-left{display:flex;flex-direction:column;}
+#legacy-experience-view .kr-new-right{}
+@media(max-width:680px){#legacy-experience-view .kr-new-grid{grid-template-columns:1fr;}}
+#legacy-experience-view .kr-row-grid{
+  display:grid;
+  grid-template-columns:2fr 3.97fr;
+  gap:0;
+  width:100%;
+  position:relative;z-index:1;
+}
+#legacy-experience-view .kr-row-data{
+  border-bottom:.5px solid var(--line);
+  padding:16px 16px 16px 0;
+  display:flex;align-items:center;
+}
+#legacy-experience-view .kr-row-card{
+  border-bottom:.5px solid var(--line);
+  border-left:.5px solid var(--line);
+  padding:12px 0 12px 20px;
+  display:flex;align-items:center;
+}
+#legacy-experience-view .kr-row-data:last-of-type,#legacy-experience-view .kr-row-card:last-of-type{border-bottom:none;}
+#legacy-experience-view .kr-row-data .kr-chart-item{width:100%;border-bottom:none;padding-bottom:0;}
+@media(max-width:680px){#legacy-experience-view .kr-row-grid{grid-template-columns:1fr;}
+#legacy-experience-view .kr-row-card{border-left:none;border-top:.5px solid var(--line);padding-left:0;}}
+#legacy-experience-view .kr-layout{display:grid;grid-template-columns:2fr 3.97fr;gap:32px;margin-top:20px;align-items:start;position:relative;z-index:1;}
+#legacy-experience-view .mac-wrap{position:relative;z-index:1;}
+#legacy-experience-view .mac-body{background:#2D2D2D;border-radius:10px 10px 0 0;padding:12px 12px 0;}
+#legacy-experience-view .mac-dots{display:flex;gap:6px;margin-bottom:8px;}
+#legacy-experience-view .mac-dot{width:11px;height:11px;border-radius:50%;}
+#legacy-experience-view .mac-addr{background:#f0f0f0;border-radius:5px 5px 0 0;padding:4px 10px;
+  font-size:11px;color:#666;margin-bottom:0;font-family:-apple-system,sans-serif;}
+#legacy-experience-view .mac-content{background:#fff;padding:14px;min-height:340px;margin-top:0;}
+#legacy-experience-view .mac-foot{background:#3a3a3a;height:8px;border-radius:0;}
+#legacy-experience-view .mac-stand{width:55%;margin:0 auto;height:10px;background:#3a3a3a;border-radius:0 0 6px 6px;}
+#legacy-experience-view .wx-card{border-bottom:.5px solid #eee;padding:10px 0;display:flex;gap:10px;cursor:pointer;
+  border-radius:4px;transition:background .15s,transform .2s cubic-bezier(.22,.68,0,1.2);}
+#legacy-experience-view .wx-card:hover{background:#f7f7f7;transform:scale(1.01);}
+#legacy-experience-view .wx-card:active{transform:scale(.99);}
+#legacy-experience-view .wx-card:last-child{border-bottom:none;}
+#legacy-experience-view .wx-img{width:125px;height:83px;background:#e8e8e8;border-radius:4px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:#aaa;overflow:hidden;}
+#legacy-experience-view .wx-body{flex:1;min-width:0;}
+#legacy-experience-view .wx-title{font-size:15px;font-weight:500;color:#1a1a1a;line-height:1.4;margin-bottom:5px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+#legacy-experience-view .wx-meta{display:flex;gap:5px;flex-wrap:wrap;align-items:center;}
+#legacy-experience-view .wx-tag{font-size:11px;background:#f0f0f0;color:#666;padding:1px 6px;border-radius:3px;}
+#legacy-experience-view .wx-data{font-size:11px;color:#999;}
+#legacy-experience-view .strategy-flow{
+  display:flex;align-items:center;gap:8px;margin:20px 0 28px;flex-wrap:nowrap;overflow-x:auto;
+}
+#legacy-experience-view .strategy-node{
+  flex:1;min-width:0;border-radius:8px;padding:14px 16px;
+}
+#legacy-experience-view .strategy-node.problem{background:var(--yellow);border:.5px solid var(--yellow-dark);}
+#legacy-experience-view .strategy-node.problem .sn-tag,#legacy-experience-view .strategy-node.problem .sn-body{color:var(--yellow-dark);}
+#legacy-experience-view .strategy-node.problem .sn-title{color:var(--ink);}
+#legacy-experience-view .strategy-node.insight{background:var(--yellow);border:.5px solid var(--yellow-dark);}
+#legacy-experience-view .strategy-node.insight .sn-tag,#legacy-experience-view .strategy-node.insight .sn-body{color:var(--yellow-dark);}
+#legacy-experience-view .strategy-node.insight .sn-title{color:var(--ink);}
+#legacy-experience-view .strategy-node.solution{background:var(--yellow);border:.5px solid var(--yellow-dark);}
+#legacy-experience-view .strategy-node.solution .sn-tag,#legacy-experience-view .strategy-node.solution .sn-body{color:var(--yellow-dark);}
+#legacy-experience-view .strategy-node.solution .sn-title{color:var(--ink);}
+#legacy-experience-view .sn-tag{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.1em;color:var(--ink3);margin-bottom:6px;text-transform:uppercase;}
+#legacy-experience-view .sn-title{font-family:'EB Garamond',serif;font-size:15px;color:var(--ink);margin-bottom:4px;}
+#legacy-experience-view .sn-body{font-size:15px;color:var(--ink2);line-height:1.6;}
+#legacy-experience-view .strategy-arrow{display:flex;flex-direction:column;align-items:center;gap:4px;flex-shrink:0;}
+#legacy-experience-view .sa-label{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink3);letter-spacing:.06em;white-space:nowrap;}
+#legacy-experience-view .strategy-dirs{display:flex;flex-direction:column;gap:0;}
+#legacy-experience-view .strategy-dir{display:flex;gap:20px;align-items:flex-start;padding:16px 0;border-bottom:.5px solid var(--line);}
+#legacy-experience-view .strategy-dir:last-child{border-bottom:none;}
+#legacy-experience-view .sd-num{
+  font-family:'Space Mono',monospace;font-size:22px;font-weight:700;
+  color:var(--line);flex-shrink:0;line-height:1;padding-top:2px;
+  width:32px;
+}
+#legacy-experience-view .sd-content{flex:1;}
+#legacy-experience-view .sd-title{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:5px;display:flex;align-items:center;gap:8px;}
+#legacy-experience-view .sd-tag{font-family:'Space Mono',monospace;font-size:11px;color:#3a6ea5;background:#dce8f5;border-radius:3px;padding:2px 6px;letter-spacing:.04em;font-weight:400;}
+#legacy-experience-view .sd-body{font-size:15px;color:var(--ink2);line-height:1.7;}
+#legacy-experience-view .sd-signal{font-family:'Space Mono',monospace;font-size:11px;color:var(--green);margin-top:6px;letter-spacing:.04em;}
+#legacy-experience-view .dir-cards{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
+#legacy-experience-view .dir-card{background:var(--bg2);border:.5px solid var(--line);border-radius:8px;padding:14px 18px;
+  transition:transform .25s cubic-bezier(.22,.68,0,1.2),box-shadow .25s;}
+#legacy-experience-view .dir-card:hover{transform:translateX(6px);box-shadow:0 4px 16px rgba(0,0,0,.06);}
+#legacy-experience-view .dir-eyebrow{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink3);letter-spacing:.1em;margin-bottom:5px;}
+#legacy-experience-view .dir-title{font-weight:500;color:var(--ink);margin-bottom:4px;font-size:15px;}
+#legacy-experience-view .dir-body{font-size:15px;color:var(--ink2);}
+#legacy-experience-view .settle-rows{display:flex;flex-direction:column;gap:10px;margin-top:16px;}
+#legacy-experience-view .settle-row{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink2);}
+#legacy-experience-view .s-inline{display:inline-block;background:var(--yellow);border-radius:3px;padding:2px 7px;
+  font-family:'Space Mono',monospace;font-size:11px;color:var(--yellow-dark);
+  transform:rotate(-1deg);margin:0 3px;vertical-align:middle;}
+#legacy-experience-view .s-green-inline{display:inline-flex;align-items:center;gap:4px;background:#e3f2e8;
+  border-radius:4px;padding:2px 8px;font-size:11px;color:var(--green);font-weight:500;vertical-align:middle;margin:0 3px;}
+#legacy-experience-view .pg-tabs-wrap{margin-top:32px;}
+#legacy-experience-view .pg-tabs{display:flex;align-items:flex-end;margin-bottom:-1px;position:relative;z-index:2;}
+#legacy-experience-view .pg-tab{padding:10px 18px 12px;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;border-radius:8px 8px 0 0;border:.5px solid var(--line);border-bottom:none;cursor:pointer;background:var(--bg2);color:var(--ink3);display:flex;align-items:flex-start;gap:7px;margin-right:-1px;transition:background .15s,color .15s;text-align:left;}
+#legacy-experience-view .pg-tab .pg-dot{margin-top:3px;}
+#legacy-experience-view .pg-tab-label{display:flex;flex-direction:column;gap:2px;}
+#legacy-experience-view .pg-tab-num{font-size:11px;letter-spacing:.12em;opacity:.7;}
+#legacy-experience-view .pg-tab-name{font-size:11px;letter-spacing:.04em;}
+#legacy-experience-view .pg-tab.active{background:var(--bg);color:var(--ink);z-index:3;}
+#legacy-experience-view .pg-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+#legacy-experience-view .pg-room{border:.5px solid var(--line);border-radius:0 8px 8px 8px;background:var(--bg);position:relative;z-index:1;overflow:hidden;}
+#legacy-experience-view .pg-room-grid{display:none;}
+#legacy-experience-view .pg-room-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;min-height:340px;}
+#legacy-experience-view .pg-panel{display:none;}
+#legacy-experience-view .pg-panel.active{display:contents;}
+#legacy-experience-view .pg-carousel{background:var(--bg2);border-right:.5px solid var(--line);display:flex;flex-direction:column;}
+#legacy-experience-view .pg-slides{flex:1;padding:28px 24px;overflow:hidden;cursor:pointer;user-select:none;}
+#legacy-experience-view .pg-slide{flex:0 0 100%;display:flex;flex-direction:column;gap:10px;}
+#legacy-experience-view .pg-track{display:flex;flex-wrap:nowrap;transition:transform .45s cubic-bezier(.4,0,.2,1);}
+#legacy-experience-view .pg-img-placeholder{width:100%;aspect-ratio:4/3;background:var(--tan-light);border-radius:4px;border:.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:11px;color:var(--ink3);}
+#legacy-experience-view .pg-slide-cap{font-size:11px;color:var(--ink3);text-align:center;font-family:'Space Mono',monospace;letter-spacing:.04em;}
+#legacy-experience-view .pg-nav{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-top:.5px solid var(--line);background:var(--bg);}
+#legacy-experience-view .pg-nav-btn{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink3);cursor:pointer;padding:3px 10px;border-radius:4px;border:.5px solid var(--line);background:var(--bg);transition:color .12s,border-color .12s;}
+#legacy-experience-view .pg-nav-btn:hover{color:var(--ink);border-color:var(--ink3);}
+#legacy-experience-view .pg-dots{display:flex;gap:5px;align-items:center;}
+#legacy-experience-view .pg-dot-item{width:5px;height:5px;border-radius:50%;background:var(--line);transition:background .15s;}
+#legacy-experience-view .pg-dot-item.on{background:var(--ink3);}
+#legacy-experience-view .pg-detail{padding:28px 28px 24px;display:flex;flex-direction:column;gap:12px;}
+#legacy-experience-view .pg-detail-role{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);}
+#legacy-experience-view .pg-detail-title{font-family:'EB Garamond',serif;font-size:22px;color:var(--ink);line-height:1.3;}
+#legacy-experience-view .pg-detail-body{font-size:15px;color:var(--ink2);line-height:1.75;}
+#legacy-experience-view .pg-detail-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:2px;}
+#legacy-experience-view .pg-tag{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500;}
+#legacy-experience-view .pg-tag-y{background:var(--yellow);color:var(--yellow-dark);}
+#legacy-experience-view .pg-tag-b{background:#ddeeff;color:#1a3a5a;}
+#legacy-experience-view .pg-tag-g{background:#e3f2e8;color:#2a5a38;}
+#legacy-experience-view .pg-detail-stat{margin-top:auto;padding-top:12px;border-top:.5px solid var(--line);font-size:15px;color:var(--ink3);}
+#legacy-experience-view .pg-detail-works{display:flex;flex-direction:column;gap:8px;margin-top:2px;}
+#legacy-experience-view .pg-work-item{display:flex;align-items:baseline;gap:8px;font-size:15px;line-height:1.6;}
+#legacy-experience-view .pg-work-title{font-family:'EB Garamond',serif;font-size:15px;color:var(--ink);white-space:nowrap;flex-shrink:0;}
+#legacy-experience-view .pg-work-desc{color:var(--ink3);}
+#legacy-experience-view .pg-slide-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;border:.5px solid var(--line);display:block;}
+#legacy-experience-view .mt-problem-stat{display:flex;align-items:center;gap:16px;margin-top:20px;padding:16px 20px;background:var(--paper-dark);border-radius:8px;border:.5px solid var(--line);}
+#legacy-experience-view .mt-problem-num{font-family:'EB Garamond',serif;font-size:40px;color:var(--ink3);line-height:1;flex-shrink:0;}
+#legacy-experience-view .mt-problem-desc{font-size:15px;color:var(--ink3);line-height:1.7;}
+#legacy-experience-view .mt-opt-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px;position:relative;}
+#legacy-experience-view .mt-opt-card{padding:16px;background:var(--paper-dark);border-radius:8px;border:none;position:relative;}
+#legacy-experience-view .mt-opt-card::before{content:'';position:absolute;inset:-2px;border-radius:10px;border:1.5px solid #b8b0a0;pointer-events:none;}
+#legacy-experience-view .mt-opt-card-num{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.08em;color:var(--ink3);margin-bottom:8px;}
+#legacy-experience-view .mt-opt-card-desc{font-size:15px;color:var(--ink2);line-height:1.65;}
+#legacy-experience-view .stat-before-after{width:100%;max-width:100%;}
+@media(max-width:680px){#legacy-experience-view .container,#legacy-experience-view .nav-inner{padding:0 20px;}
+#legacy-experience-view .nav-hamburger{display:flex;}
+#legacy-experience-view .nav-links{display:none;position:fixed;top:56px;left:0;right:0;
+    background:rgba(245,242,236,.97);backdrop-filter:blur(12px);
+    flex-direction:column;gap:0;padding:0;border-bottom:.5px solid var(--line);
+    box-shadow:0 8px 24px rgba(44,41,36,.1);}
+#legacy-experience-view .nav-links.open{display:flex;}
+#legacy-experience-view .nav-links li{list-style:none;}
+#legacy-experience-view .nav-links a{display:block;padding:16px 24px;font-size:15px;
+    border-bottom:.5px solid var(--line);letter-spacing:.06em;}
+#legacy-experience-view .nav-links li:last-child a{border-bottom:none;}
+#legacy-experience-view .hero-inner{grid-template-columns:1fr;padding:32px 20px 48px;gap:28px;}
+#legacy-experience-view .hero-title{font-size:clamp(28px,7vw,42px);}
+#legacy-experience-view .hero-title-en{font-size:clamp(13px,3.5vw,16px);}
+#legacy-experience-view .sticker-cluster{height:180px;margin-top:-8px;}
+#legacy-experience-view .polaroid-frame{width:150px;padding:8px 8px 28px;transform:rotate(-2deg);}
+#legacy-experience-view .sticker-cluster > img[style*="hand-dog"]{width:400px !important;left:-200px !important;bottom:-40px !important;}
+#legacy-experience-view .hero-sticker-r{display:none !important;}
+#legacy-experience-view .works-grid{grid-template-columns:1fr;gap:12px;}
+#legacy-experience-view .work-card-img{height:180px;}
+#legacy-experience-view .work-title{font-size:22px;}
+#legacy-experience-view .detail-section-inner{grid-template-columns:1fr;gap:12px;padding:0 20px;}
+#legacy-experience-view .sec-num{flex-direction:row;align-items:center;gap:10px;}
+#legacy-experience-view .detail-hero-inner{padding:36px 20px 32px;}
+#legacy-experience-view .detail-title{font-size:clamp(30px,8vw,48px);}
+#legacy-experience-view .detail-quote{font-size:15px;white-space:normal;overflow:visible;animation:none;width:auto;}
+#legacy-experience-view .meta-row{gap:6px;}
+#legacy-experience-view .meta-pill{font-size:11px;padding:3px 10px;}
+#legacy-experience-view .sec-step-label{font-size:22px;}
+#legacy-experience-view .kr-layout{grid-template-columns:1fr;}
+#legacy-experience-view .kr-new-grid{grid-template-columns:1fr;}
+#legacy-experience-view .kr-row-grid{grid-template-columns:1fr;}
+#legacy-experience-view .kr-row-card{border-left:none;border-top:.5px solid var(--line);padding-left:0;}
+#legacy-experience-view .kr-stat-row{grid-template-columns:1fr;}
+#legacy-experience-view .mac-wrap{margin-top:16px;}
+#legacy-experience-view .mac-content{min-height:200px;padding:10px;}
+#legacy-experience-view .wx-img{width:90px;height:60px;}
+#legacy-experience-view .wx-title{font-size:11px;}
+#legacy-experience-view .strategy-flow{flex-direction:column;gap:0;overflow-x:visible;}
+#legacy-experience-view .strategy-node{width:100%;}
+#legacy-experience-view .strategy-arrow{flex-direction:row;padding:8px 0;}
+#legacy-experience-view .strategy-arrow svg{transform:rotate(90deg);}
+#legacy-experience-view .strategy-dir{gap:12px;}
+#legacy-experience-view .sd-num{font-size:15px;width:28px;}
+#legacy-experience-view .process-flow-v2{flex-wrap:wrap;}
+#legacy-experience-view .pf-step{min-width:40%;}
+#legacy-experience-view .stat-before-after{flex-direction:column;}
+#legacy-experience-view .stat-divider{flex-direction:row;padding:12px 16px;border-left:none;border-right:none;border-top:.5px solid var(--line);border-bottom:.5px solid var(--line);}
+#legacy-experience-view .stat-big-num{font-size:40px;}
+#legacy-experience-view .kr-stat-num{font-size:22px;}
+#legacy-experience-view .mt-opt-cards{grid-template-columns:1fr;}
+#legacy-experience-view .pg-tabs{overflow-x:auto;-webkit-overflow-scrolling:touch;flex-wrap:nowrap;}
+#legacy-experience-view .pg-tab{flex-shrink:0;min-width:auto;padding:8px 12px 10px;font-size:11px;}
+#legacy-experience-view .pg-tab-label{gap:1px;}
+#legacy-experience-view .pg-tab-name{font-size:11px;}
+#legacy-experience-view .pg-tab-num{font-size:11px;}
+#legacy-experience-view .pg-room-inner{grid-template-columns:1fr;}
+#legacy-experience-view .pg-carousel{border-right:none;border-bottom:.5px solid var(--line);}
+#legacy-experience-view .pg-detail{padding:20px 18px 18px;}
+#legacy-experience-view .pg-detail-title{font-size:15px;}
+#legacy-experience-view .pg-detail-body{font-size:15px;}
+#legacy-experience-view .contact-grid{grid-template-columns:1fr;gap:32px;}
+#legacy-experience-view .contact-section,#legacy-experience-view .sec-header{padding-left:0;padding-right:0;}
+#legacy-experience-view .contact-h2{font-size:22px;}
+#legacy-experience-view .result-subs{flex-direction:column;gap:8px;}
+#legacy-experience-view .settle-row{font-size:15px;}
+#legacy-experience-view .cat-cards{gap:8px;}
+#legacy-experience-view .cat-card{padding:10px 14px;font-size:15px;}
+#legacy-experience-view .pinboard{height:580px;}
+#legacy-experience-view .footer-bar{flex-direction:column;gap:8px;align-items:flex-start;}}
+#legacy-experience-view .marquee-wrap{overflow:hidden;white-space:nowrap;}
+#legacy-experience-view .marquee-track{display:inline-block;animation:marquee-scroll 18s linear infinite;}
+#legacy-experience-view .marquee-track:hover{animation-play-state:paused;}
+@keyframes marquee-scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+#legacy-experience-view .mt-insight-quote{margin-top:16px;padding:16px 20px;border-left:2px solid var(--ink3);font-family:'EB Garamond',serif;font-size:15px;color:var(--ink2);line-height:1.75;background:var(--paper-dark);border-radius:0 6px 6px 0;}
+#legacy-experience-view .sec-step-label{font-family:'EB Garamond',serif;font-size:22px;font-weight:400;color:var(--ink);margin-bottom:14px;line-height:1.4;}
+#legacy-experience-view .mt-opt-card::before{filter:url(#hand-draw);}
+#legacy-experience-view .works-grid-internships{grid-template-columns:1fr;}
+#legacy-experience-view .works-grid-internships .work-card{color:inherit;text-decoration:none;}
+#legacy-experience-view .works-grid-internships .work-card-body{padding-right:58px;}
+#legacy-experience-view .works-grid-internships .work-card:focus-visible,#legacy-experience-view #page-bytedance a:focus-visible,#legacy-experience-view #page-bytedance button:focus-visible{outline:2px solid var(--blue);outline-offset:4px;}
+#legacy-experience-view .byte-cover{background:var(--tan-light);}
+#legacy-experience-view .byte-cover-name{font-family:'EB Garamond',serif;font-size:36px;font-weight:400;line-height:1.2;color:var(--ink);text-align:center;}
+#legacy-experience-view .byte-cover-caption{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--ink3);margin-top:8px;text-align:center;}
+#legacy-experience-view .byte-sticky{position:absolute;top:16px;right:16px;background:var(--yellow);border-radius:4px;padding:8px 12px;font-family:'Space Mono',monospace;font-size:11px;color:var(--yellow-dark);transform:rotate(3deg);line-height:1.5;box-shadow:2px 3px 0 rgba(0,0,0,.07);pointer-events:none;}
+#legacy-experience-view .byte-stamp{position:absolute;bottom:16px;left:16px;border:2px solid var(--blue);border-radius:30px;padding:4px 12px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--blue);font-family:'Space Mono',monospace;transform:rotate(-3deg);opacity:.8;pointer-events:none;}
+#legacy-experience-view #page-bytedance .detail-section-inner>div:last-child{min-width:0;}
+#legacy-experience-view #page-bytedance .detail-quote{max-width:100%;}
+#legacy-experience-view #page-bytedance .stat-panel{min-width:0;width:100%;}
+#legacy-experience-view #page-bytedance .stat-sub-text{text-align:center;}
+#legacy-experience-view #page-bytedance .stat-before-after{margin-top:18px;}
+#legacy-experience-view .byte-metric-title{font-size:15px;font-weight:500;color:var(--ink);margin-top:24px;}
+#legacy-experience-view .byte-metric-title:first-child{margin-top:0;}
+#legacy-experience-view .byte-delta{font-family:'Space Mono',monospace;font-size:11px;white-space:nowrap;color:var(--green);margin-top:8px;}
+#legacy-experience-view .byte-process{display:grid;grid-template-columns:1fr;gap:0;margin-top:20px;}
+#legacy-experience-view .byte-process .pf-step{border:.5px solid var(--line);border-bottom:none;padding:20px 10px 16px;}
+#legacy-experience-view .byte-process .pf-step:last-child{border-bottom:.5px solid var(--line);}
+#legacy-experience-view .byte-process .pf-step-label{font-size:15px;}
+#legacy-experience-view .byte-subheading{font-family:'EB Garamond',serif;font-size:22px;font-weight:400;color:var(--ink);margin:28px 0 14px;}
+#legacy-experience-view .byte-note{font-family:'Space Mono',monospace;font-size:11px;color:var(--ink3);line-height:1.8;margin-top:14px;}
+#legacy-experience-view .byte-next{background:var(--bg2);border-top:.5px solid var(--line);}
+#legacy-experience-view .byte-next-inner{max-width:var(--max-w);margin:0 auto;padding:40px 20px 48px;}
+#legacy-experience-view .byte-next-label{font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ink3);margin-bottom:20px;}
+#legacy-experience-view .byte-next-card{display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;background:var(--bg);border:.5px solid var(--line);border-radius:12px;padding:24px 28px;cursor:pointer;text-align:left;text-decoration:none;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:box-shadow .2s,transform .2s;}
+#legacy-experience-view .byte-next-card:hover{box-shadow:0 6px 24px rgba(0,0,0,.12);transform:translateY(-2px);}
+#legacy-experience-view .byte-next-card .work-sub{line-height:1.6;}
+#legacy-experience-view .byte-next-arrow{font-size:22px;color:var(--tan);flex-shrink:0;font-family:'EB Garamond',serif;}
+@media(min-width:681px){#legacy-experience-view #page-bytedance .detail-quote{max-width:calc(100% - 180px);}
+#legacy-experience-view #page-bytedance .detail-title{white-space:nowrap;}
+#legacy-experience-view #page-bytedance .hero-sticker-r{right:32px;}
+#legacy-experience-view .byte-process{grid-template-columns:repeat(5,minmax(0,1fr));}
+#legacy-experience-view .byte-process .pf-step{border:.5px solid var(--line);border-right:none;}
+#legacy-experience-view .byte-process .pf-step:last-child{border-right:.5px solid var(--line);}
+#legacy-experience-view .byte-next-inner{padding-left:32px;padding-right:32px;}}
+@media(min-width:900px){#legacy-experience-view .works-grid-internships{grid-template-columns:repeat(3,minmax(0,1fr));}
+#legacy-experience-view .works-grid-internships .work-card-body{padding:24px 22px 28px;}
+#legacy-experience-view .works-grid-internships .work-sub{min-height:48px;padding-right:28px;}
+#legacy-experience-view .works-grid-internships .work-num{letter-spacing:.06em;}}
+#legacy-experience-view #page-home .hero-title-line{display:block;width:fit-content;max-width:100%;transform-origin:left center;transition:transform .22s cubic-bezier(.22,1,.36,1),color .18s ease;}
+#legacy-experience-view #page-home .polaroid-frame{--photo-angle:-2.5deg;transform:rotate(var(--photo-angle));transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s;}
+#legacy-experience-view #page-home .polaroid-caption{transition:color .18s;}
+#legacy-experience-view #page-home .hero-job-note{background:var(--yellow);border-radius:4px;padding:8px 12px;font-family:'Space Mono',monospace;font-size:11px;line-height:1.7;color:var(--yellow-dark);transform:rotate(-1.5deg);transform-origin:center;box-shadow:2px 3px 0 rgba(0,0,0,.07);transition:transform .22s cubic-bezier(.22,1,.36,1),background-color .18s,color .18s,box-shadow .22s;position:relative;z-index:12;}
+#legacy-experience-view #page-home .hero-doodle{position:absolute;left:-65px;bottom:-6px;width:116px;height:85px;z-index:10;overflow:hidden;transform-origin:center;transition:transform .22s cubic-bezier(.22,1,.36,1);}
+#legacy-experience-view #page-home .hero-doodle img{position:absolute;left:-535px;top:-342px;width:984px;height:auto;pointer-events:none;transition:opacity .18s;}
+#legacy-experience-view #page-home .hero-doodle::after{content:'';position:absolute;inset:0;background:var(--blue);mask-image:url('./images/hand-dog.png');mask-size:984px auto;mask-position:-535px -342px;mask-repeat:no-repeat;-webkit-mask-image:url('./images/hand-dog.png');-webkit-mask-size:984px auto;-webkit-mask-position:-535px -342px;-webkit-mask-repeat:no-repeat;opacity:0;transition:opacity .18s;pointer-events:none;}
+@media(hover:hover) and (pointer:fine){#legacy-experience-view #page-home .hero-title-line:hover{transform:scale(1.025);color:var(--blue);}
+#legacy-experience-view #page-home .hero-title-line:nth-child(2):hover{color:#c85a72;}
+#legacy-experience-view #page-home .polaroid-frame:hover{transform:rotate(-.8deg) scale(1.045);box-shadow:0 12px 36px rgba(44,41,36,.22),0 3px 10px rgba(44,41,36,.1);}
+#legacy-experience-view #page-home .polaroid-frame:hover .polaroid-caption{color:var(--blue);}
+#legacy-experience-view #page-home .hero-job-note:hover{transform:rotate(1deg) scale(1.06);background:#f2c8cc;color:#7a3040;box-shadow:3px 5px 0 rgba(0,0,0,.07);}
+#legacy-experience-view #page-home .hero-doodle:hover{transform:scale(1.09) rotate(-2deg);}
+#legacy-experience-view #page-home .hero-doodle:hover img{opacity:0;}
+#legacy-experience-view #page-home .hero-doodle:hover::after{opacity:1;}}
+@media(max-width:680px){#legacy-experience-view #page-home .polaroid-frame{--photo-angle:-2deg;}
+#legacy-experience-view #page-home .hero-doodle{left:18px;bottom:-10px;width:48px;height:35px;}
+#legacy-experience-view #page-home .hero-doodle img{width:400px;left:-218px;top:-139px;}
+#legacy-experience-view #page-home .hero-doodle::after{mask-size:400px auto;mask-position:-218px -139px;-webkit-mask-size:400px auto;-webkit-mask-position:-218px -139px;}}
+@media(prefers-reduced-motion:reduce){#legacy-experience-view #page-home .hero-title-line,#legacy-experience-view #page-home .polaroid-frame,#legacy-experience-view #page-home .polaroid-caption,#legacy-experience-view #page-home .hero-job-note,#legacy-experience-view #page-home .hero-doodle,#legacy-experience-view #page-home .hero-doodle img,#legacy-experience-view #page-home .hero-doodle::after{transition:none;}
+#legacy-experience-view #page-home .hero-title-line:hover,#legacy-experience-view #page-home .hero-doodle:hover{transform:none;}
+#legacy-experience-view #page-home .polaroid-frame:hover{transform:rotate(var(--photo-angle));}
+#legacy-experience-view #page-home .hero-job-note:hover{transform:rotate(-1.5deg);}}
+#legacy-experience-view #section-lab .pg-tabs-wrap{margin-top:0;}
+#legacy-experience-view #section-lab .pg-tabs{gap:8px;margin:0 0 24px;align-items:stretch;overflow-x:auto;padding:2px;}
+#legacy-experience-view #section-lab .pg-tab{flex:1;min-width:0;margin:0;padding:14px 12px;background:transparent;border:1px solid var(--line);border-radius:6px;gap:10px;transition:background .2s,border-color .2s,color .2s;}
+#legacy-experience-view #section-lab .pg-tab.active{background:var(--bg2);border-color:var(--ink2);}
+#legacy-experience-view #section-lab .pg-tab-num{font-size:11px;letter-spacing:.08em;}
+#legacy-experience-view #section-lab .pg-tab-name{font:15px/1.5 -apple-system,'Helvetica Neue',sans-serif;}
+#legacy-experience-view #section-lab .pg-room{border:0;border-radius:0;background:transparent;overflow:visible;}
+#legacy-experience-view #section-lab .pg-room-inner{display:block;min-height:0;}
+#legacy-experience-view #section-lab .pg-panel{display:none;}
+#legacy-experience-view #section-lab .pg-panel.active{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-items:start;}
+#legacy-experience-view #section-lab .pg-carousel{min-width:0;background:transparent;border:0;}
+#legacy-experience-view #section-lab .pg-slides{padding:0;cursor:default;overflow:hidden;flex:none;}
+#legacy-experience-view #section-lab .pg-track{display:block;transform:none!important;transition:none;}
+#legacy-experience-view #section-lab .pg-slide{display:none;gap:12px;}
+#legacy-experience-view #section-lab .pg-slide.active{display:flex;}
+#legacy-experience-view .pg-image-open{display:flex;align-items:center;justify-content:center;width:100%;height:330px;padding:0;border:0;border-radius:6px;background:var(--bg2);overflow:hidden;cursor:zoom-in;}
+#legacy-experience-view #section-lab .pg-slide-img{width:100%;height:100%;object-fit:contain;aspect-ratio:auto;border:0;border-radius:0;transition:transform .28s cubic-bezier(.22,1,.36,1);}
+#legacy-experience-view #section-lab .pg-slide-cap{font:13px/1.6 -apple-system,'Helvetica Neue',sans-serif;color:var(--ink2);text-align:left;}
+#legacy-experience-view #section-lab .pg-nav{padding:12px 0 0;border:0;background:transparent;gap:8px;}
+#legacy-experience-view #section-lab .pg-nav-btn{min-height:44px;padding:8px 12px;font-size:12px;color:var(--ink2);}
+#legacy-experience-view #section-lab .pg-dots{font:12px 'Space Mono',monospace;color:var(--ink3);}
+#legacy-experience-view .pg-thumbnails{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:thin;}
+#legacy-experience-view .pg-thumbnail{flex:0 0 66px;width:66px;height:54px;background:var(--bg2);border:1px solid var(--line);border-radius:3px;padding:3px;cursor:pointer;opacity:.65;transition:opacity .2s,border-color .2s;}
+#legacy-experience-view .pg-thumbnail.active{border-color:var(--ink);opacity:1;}
+#legacy-experience-view .pg-thumbnail img{width:100%;height:100%;object-fit:cover;display:block;}
+#legacy-experience-view #section-lab .pg-detail{min-width:0;padding:0;gap:14px;}
+#legacy-experience-view #section-lab .pg-detail-role{font:12px/1.5 -apple-system,'Helvetica Neue',sans-serif;letter-spacing:.02em;color:var(--ink2);}
+#legacy-experience-view #section-lab .pg-detail-title{font:400 28px/1.35 'EB Garamond',serif;color:var(--ink);}
+#legacy-experience-view #section-lab .pg-detail-body{font-size:15px;line-height:1.8;}
+#legacy-experience-view #section-lab .pg-detail-works{gap:12px;}
+#legacy-experience-view #section-lab .pg-work-item{display:block;}
+#legacy-experience-view #section-lab .pg-work-title{display:block;font-size:16px;margin-bottom:3px;}
+#legacy-experience-view #section-lab .pg-work-desc{font-size:14px;line-height:1.65;color:var(--ink2);}
+#legacy-experience-view #section-lab .pg-detail-stat{margin-top:6px;padding-top:18px;}
+#legacy-experience-view #section-lab .pg-detail-stat strong{font:400 24px/1.3 'EB Garamond',serif!important;color:var(--ink);}
+#legacy-experience-view #section-lab .pg-tag{background:transparent;color:var(--ink2);border:1px solid var(--line);font-size:12px;padding:3px 9px;}
+#legacy-experience-view .pg-lightbox{max-width:none;width:100vw;height:100dvh;max-height:none;inset:0;margin:0;padding:20px;border:0;background:rgba(24,23,21,.97);color:#fff;}
+#legacy-experience-view .pg-lightbox::backdrop{background:rgba(24,23,21,.86);}
+#legacy-experience-view .pg-lightbox-inner{display:flex;flex-direction:column;height:100%;max-width:1400px;margin:auto;gap:16px;}
+#legacy-experience-view .pg-lightbox-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;}
+#legacy-experience-view .pg-lightbox-button{border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;padding:10px 14px;min-height:44px;border-radius:4px;font:14px -apple-system,sans-serif;cursor:pointer;}
+#legacy-experience-view .pg-lightbox-image{width:100%;height:100%;min-height:0;object-fit:contain;flex:1;}
+#legacy-experience-view .pg-lightbox-caption{font:14px/1.6 -apple-system,sans-serif;text-align:center;color:#ddd;}
+#legacy-experience-view .pg-lightbox-navigation{display:flex;justify-content:center;gap:12px;}
+#legacy-experience-view #section-lab button:focus-visible,#legacy-experience-view .pg-lightbox button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+@media(min-width:768px){#legacy-experience-view #section-lab .pg-panel.active{grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:32px;}
+#legacy-experience-view #section-lab .pg-detail{padding-top:4px;}
+#legacy-experience-view .pg-image-open{height:440px;}
+#legacy-experience-view #section-lab .pg-tab{padding:16px 18px;}}
+@media(hover:hover){#legacy-experience-view .pg-image-open:hover .pg-slide-img{transform:scale(1.02);}
+#legacy-experience-view .pg-thumbnail:hover{opacity:1;}}
+@media(prefers-reduced-motion:reduce){#legacy-experience-view #section-lab .pg-slide-img,#legacy-experience-view #section-lab .pg-tab,#legacy-experience-view .pg-thumbnail{transition:none;}
+#legacy-experience-view .pg-image-open:hover .pg-slide-img{transform:none;}}
+#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) .stat-big-num{display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap;transform-origin:center;transition:transform .22s cubic-bezier(.22,1,.36,1);}
+#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) .mt-problem-num{transition:transform .22s cubic-bezier(.22,1,.36,1);}
+#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) .sec-body strong{display:inline-block;transform-origin:left center;transition:transform .22s cubic-bezier(.22,1,.36,1),color .22s;}
+#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) :is(.metric-tag,#legacy-experience-view .result-sub,#legacy-experience-view .byte-delta,#legacy-experience-view .sd-title,#legacy-experience-view .cat-card,#legacy-experience-view .s-inline,#legacy-experience-view .s-green-inline,#legacy-experience-view .badge-repost,#legacy-experience-view .kr-chart-mult,#legacy-experience-view .kr-bar-val){transition:transform .22s cubic-bezier(.22,1,.36,1),box-shadow .22s;transform-origin:left center;}
+#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) .byte-delta{transform-origin:center;}
+#legacy-experience-view #page-36kr .kr-bar-val{display:inline-block;font-variant-numeric:tabular-nums;white-space:nowrap;}
+#legacy-experience-view #page-36kr .kr-bar-fill-h{transition:none;}
+#legacy-experience-view .byte-motion-value{display:inline-block;}
+#legacy-experience-view .byte-metric-motion{position:relative;}
+#legacy-experience-view .byte-trend-track{width:100%;max-width:190px;height:3px;margin-top:14px;background:rgba(255,255,255,.15);border-radius:2px;overflow:hidden;}
+#legacy-experience-view .byte-trend-fill{display:block;height:100%;background:var(--tan);transform:scaleX(1);transform-origin:left center;}
+#legacy-experience-view .byte-metric-motion .stat-arrow-icon{display:inline-block;}
+#legacy-experience-view .byte-metric-motion.is-animating .stat-arrow-icon{animation:byte-arrow-progress 1.4s cubic-bezier(.22,1,.36,1) both;}
+#legacy-experience-view .byte-replay-row{display:flex;justify-content:flex-end;margin-top:10px;}
+#legacy-experience-view .byte-replay{font:11px 'Space Mono',monospace;color:var(--ink2);border:.5px solid var(--line);background:var(--bg);border-radius:4px;padding:8px 12px;min-height:36px;cursor:pointer;transition:color .18s,border-color .18s,transform .18s;}
+#legacy-experience-view .byte-replay:hover{color:var(--blue);border-color:var(--blue);}
+#legacy-experience-view .byte-replay:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+#legacy-experience-view .byte-replay:active{transform:scale(.98);}
+@keyframes byte-arrow-progress{0%{transform:translateX(-4px);opacity:.45;}100%{transform:translateX(0);opacity:1;}}
+@media(hover:hover) and (pointer:fine){#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) :is(.stat-big-num,#legacy-experience-view .mt-problem-num,#legacy-experience-view .kr-bar-val):hover{transform:scale(1.065);}
+#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) .sec-body strong:hover{transform:scale(1.045);color:var(--blue);}
+#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) :is(.metric-tag,#legacy-experience-view .result-sub,#legacy-experience-view .cat-card,#legacy-experience-view .s-inline,#legacy-experience-view .s-green-inline,#legacy-experience-view .badge-repost):hover{transform:translateY(-2px) scale(1.025);box-shadow:0 4px 12px rgba(44,41,36,.07);}
+#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) .sd-title:hover{transform:translateX(3px) scale(1.02);}
+#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) :is(.byte-delta,#legacy-experience-view .kr-chart-mult):hover{transform:scale(1.06);}}
+@media(prefers-reduced-motion:reduce){#legacy-experience-view .works-grid-internships .work-card,#legacy-experience-view .byte-next-card{transition:none;}
+#legacy-experience-view :is(#page-bytedance,#legacy-experience-view #page-meituan,#legacy-experience-view #page-36kr) :is(.stat-big-num,#legacy-experience-view .mt-problem-num,#legacy-experience-view .sec-body strong,#legacy-experience-view .metric-tag,#legacy-experience-view .result-sub,#legacy-experience-view .sd-title,#legacy-experience-view .byte-delta,#legacy-experience-view .byte-replay,#legacy-experience-view .cat-card,#legacy-experience-view .s-inline,#legacy-experience-view .s-green-inline,#legacy-experience-view .badge-repost,#legacy-experience-view .kr-chart-mult,#legacy-experience-view .kr-bar-val){transition:none;transform:none!important;}
+#legacy-experience-view .byte-metric-motion.is-animating .stat-arrow-icon{animation:none;}}
+</style><style>
+/* ===== 全站共享规范：唯一顶栏、字体层级与内容网格 ===== */
+:root{--site-width:960px;--site-gutter:32px;--site-header-height:56px;--paper:#f5f2ec;--ink:#2c2924;--ink2:#6b6356;--muted:#82796d;--line:#ddd8cc;--serif:'EB Garamond','Songti SC','STSong',serif;--sans:-apple-system,'Helvetica Neue','PingFang SC','Microsoft YaHei',sans-serif;--mono:'Space Mono',ui-monospace,monospace;--heading-section:22px;--body-size:15px;--radius:8px}
+body{font-family:var(--sans);font-size:var(--body-size);line-height:1.8}
+.site-header{position:sticky;top:0;height:var(--site-header-height);background:rgba(245,242,236,.93);border-bottom:1px solid var(--line);backdrop-filter:blur(10px)}
+.site-header .nav-inner{max-width:var(--site-width);height:var(--site-header-height);padding:0 var(--site-gutter);gap:18px;margin:auto}
+.site-header .brand{font:700 15px/1.6 var(--mono);letter-spacing:.12em;flex-shrink:0}
+.site-header .navlinks{position:static;height:auto;background:none;border:0;backdrop-filter:none;display:flex;gap:28px;font:15px/1.6 var(--sans)}
+.site-header .navlinks a{color:var(--ink2);letter-spacing:.04em;padding:4px 0;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;white-space:nowrap}
+.site-header .navlinks a.active,.site-header .navlinks a:hover{color:var(--ink);border-bottom-color:#c8b89a}
+.site-header .navlinks a.active:after{display:none}
+.wrap{max-width:var(--site-width);padding:0 var(--site-gutter);margin:auto}
+#home-view .original-internships .container{max-width:none;margin:0;padding:0}
+#home-view .original-internships,#home-view #featured,#home-view #section-lab{padding:48px 0;border-top:1px solid var(--line)}
+#home-view :is(.sec-header,.section-head){padding:0 0 28px;gap:14px}
+#home-view :is(.sec-header,.section-head) .sec-label,#home-view :is(.sec-header,.section-head)>span:last-child{font-family:var(--mono)!important;font-size:11px!important;line-height:1.6;letter-spacing:.12em!important}
+#home-view .original-internships .works-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+#home-view .original-internships .work-card:last-child{grid-column:auto}
+#home-view .original-internships .work-card-img{height:205px}
+#home-view .original-internships .work-card-body{padding:24px 48px 28px 24px}
+#home-view .original-internships .work-title{font:400 22px/1.3 var(--serif)}
+#home-view .original-internships .work-sub{font-size:15px;line-height:1.6}
+#home-view .original-internships .work-arrow{right:14px;bottom:26px}
+#home-view #featured h3{font:400 22px/1.4 var(--serif)}
+#home-view #featured .project-info p{font-size:15px;line-height:1.8}
+#experience-view,#legacy-experience-view{--max-w:var(--site-width);--ink:#2c2924;--ink2:#6b6356;--line:#ddd8cc;font-family:var(--sans)}
+#experience-view #page-bytedance .detail-hero-inner,#legacy-experience-view .detail-hero-inner{max-width:var(--site-width);padding:48px var(--site-gutter) 44px}
+#legacy-experience-view{background:none;background-image:none;background-attachment:scroll}
+#legacy-experience-view .detail-hero{padding-top:0}
+#experience-view #page-bytedance .sec-step-label,#legacy-experience-view .sec-step-label{font:400 22px/1.4 var(--serif);margin-bottom:14px}
+#experience-view #page-bytedance .detail-quote,#legacy-experience-view .detail-quote{font:15px/1.65 var(--serif);color:var(--ink2);max-width:calc(100% - 180px)}
+@media(max-width:680px){#experience-view #page-bytedance .detail-quote,#legacy-experience-view .detail-quote{max-width:100%}}
+#experience-view #page-bytedance .detail-section-inner,#legacy-experience-view .detail-section-inner{max-width:var(--site-width);padding:0 var(--site-gutter);grid-template-columns:140px minmax(0,1fr);gap:40px}
+#experience-view #page-bytedance .sec-body h2,#legacy-experience-view .sec-body h2,#legacy-experience-view .sec-body h3{font:400 22px/1.4 var(--serif);margin:0 0 16px;color:var(--ink)}
+#legacy-experience-view .sec-body{font-size:15px;line-height:1.8}
+#experience-view .added-works>.wrap{max-width:var(--site-width);padding:0 var(--site-gutter)}
+#legacy-experience-view .byte-replay{font:10px/1.5 var(--sans);min-height:24px;padding:2px 5px;border:0;background:transparent;color:#a99f91;box-shadow:none;font-weight:400}
+#legacy-experience-view .byte-replay:before{content:'↻';font-size:12px;margin-right:4px}
+#legacy-experience-view .byte-replay-row{margin-top:4px}
+#legacy-experience-view .byte-replay:hover{color:#7a8470;background:#e9e4d855}
+.case-head h1{font:400 clamp(38px,6vw,72px)/1.1 var(--serif);letter-spacing:0}
+.case-section h2,.demo-lead h2{font:400 22px/1.4 var(--serif)}
+.case-section p{font-size:15px;line-height:1.8}
+.case-head{padding:48px 0 44px}
+.case-section{padding:32px 0;border-top:1px solid var(--line)}
+.case-layout{grid-template-columns:140px minmax(0,1fr);gap:40px}
+.modal-top h2,.visual-modal .modal-top h2{font:400 26px/1.4 var(--serif)}
+.footer-inner{max-width:var(--site-width);margin:auto;padding:0 var(--site-gutter)}
+.site-footer.original-footer{padding:20px 0 32px;border-top:1px solid var(--line)}
+@media(max-width:900px){.case-layout{grid-template-columns:1fr}.case-nav{display:none}}
+@media(max-width:680px){
+:root{--site-gutter:20px}
+.site-header .brand{font-size:13px}.site-header .nav-inner{gap:12px}.site-header .navlinks{gap:14px;font-size:12px}
+#home-view .original-internships,#home-view #featured,#home-view #section-lab{padding:35px 0}
+#home-view .original-internships .works-grid{grid-template-columns:1fr}
+#home-view .original-internships .work-card-img{height:220px}
+#experience-view #page-bytedance .detail-hero-inner,#legacy-experience-view .detail-hero-inner{padding:32px var(--site-gutter)}
+#experience-view #page-bytedance .detail-section-inner,#legacy-experience-view .detail-section-inner{grid-template-columns:40px minmax(0,1fr);gap:16px;padding:0 var(--site-gutter)}
+#experience-view #page-bytedance .detail-section,#legacy-experience-view .detail-section{padding:32px 0}
+#experience-view #page-bytedance .detail-title,#legacy-experience-view .detail-title,.case-head h1{font-size:38px}
+.case-head{padding:32px 0}.case-section{padding:28px 0}
+}
+@media(max-width:400px){.site-header .navlinks{gap:10px;font-size:11px}.site-header .brand{font-size:12px}}
 </style></head><body>
 
 <header class="site-header"><div class="nav-inner"><a class="brand" href="#home"><span>DU XUEYING</span></a><nav class="navlinks" aria-label="主要导航"><a href="#experience" data-nav="experience"><span>实习经历</span></a><a href="#works" data-nav="works"><span>作品</span></a><a href="#lab" data-nav="lab"><span>试验场</span></a><a href="#about" data-nav="about"><span>联系我</span></a></nav></div></header>
@@ -436,7 +1270,7 @@
             <div class="work-arrow" aria-hidden="true"><span>→</span></div>
           </div>
         </a>
-        <div class="work-card" data-modal="meituan" tabindex="0" role="button" aria-label="查看美团实习经历">
+        <a class="work-card" href="#experience/meituan" aria-label="查看美团实习经历">
           <div class="work-card-img">
             <img src="portfolio-asset-04.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy">
             <div style="position:absolute;top:16px;right:16px;background:var(--yellow);border-radius:4px;padding:8px 12px;font-family:var(--sans);font-size:11px;color:var(--yellow-dark);transform:rotate(3deg);line-height:1.5;box-shadow:2px 3px 0 rgba(0,0,0,.07);pointer-events:none;">Agent召回率<br>48.6% → 97%</div>
@@ -448,8 +1282,8 @@
             <div class="work-sub"><span>AI大模型平台运营实习</span></div>
             <div class="work-arrow"><span>→</span></div>
           </div>
-        </div>
-        <div class="work-card" data-modal="36kr" tabindex="0" role="button" aria-label="查看36氪实习经历">
+        </a>
+        <a class="work-card" href="#experience/36kr" aria-label="查看36氪实习经历">
           <div class="work-card-img">
             <img src="portfolio-asset-05.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy">
             <div style="position:absolute;top:16px;left:16px;background:var(--yellow);border-radius:4px;padding:8px 12px;font-family:var(--sans);font-size:11px;color:var(--yellow-dark);transform:rotate(-2deg);line-height:1.5;box-shadow:2px 3px 0 rgba(0,0,0,.07);pointer-events:none;">阅读量增长<br>×44 — ×80</div>
@@ -461,7 +1295,7 @@
             <div class="work-sub"><span>AI 资讯研究与产品运营实习</span></div>
             <div class="work-arrow"><span>→</span></div>
           </div>
-        </div>
+        </a>
       </div>
     </div>
   </section><section class="section anchor" id="featured"><div class="section-head"><span class="sec-label">精选作品</span><div class="sec-divider"></div><span class="sec-note">从需求思考，到可以体验的成果</span></div><div class="featured"><article class="project"><a href="#case/books" aria-label="查看爆款书籍洞察案例"><div class="project-art workstation-art"><img src="portfolio-asset-06.jpg" alt="爆款书籍洞察模拟原型总览"><span class="stamp">可体验 · 模拟数据原型</span></div></a><div class="project-info"><div class="mini-meta"><span>字节经历 / 产品方案与实现</span><span>AI Coding</span></div><h3 style="margin-top:10px">爆款书籍洞察工作台</h3><p>从作品池观察到单书分析，把趋势、观点和用户原声串成一条可探索的运营路径。</p><div class="tags"><span class="tag orange">需求理解</span><span class="tag sage">交互原型</span><span class="tag blue">数据可视化</span></div><div class="button-row"><a class="button primary small" href="#case/books"><span>查看项目案例</span></a><button class="button small" data-demo="overview"><span>体验 Demo</span><span>↗</span></button></div></div></article><article class="project side"><a href="#experience/skills" aria-label="查看三个提效 Skill"><div class="project-art skills-cover"><div class="skill-map" role="img" aria-label="三个提效 Skill 的分支流程图：重复工作，分别进入确权邮件、反馈打标、工单回扫，再由人工复核"><div class="skill-map-root"><span class="skill-map-count">3</span><span><b>提效 Skill</b><small>把重复步骤交给工具</small></span></div><div class="skill-map-branches"><div class="skill-map-node"><span class="skill-map-num">01</span><b>确权邮件</b><small>分组 → 草稿 → 回填</small></div><div class="skill-map-node"><span class="skill-map-num">02</span><b>反馈打标</b><small>整理 → 候选 → 拆行</small></div><div class="skill-map-node"><span class="skill-map-num">03</span><b>工单回扫</b><small>读取 → 核对 → 清单</small></div></div><div class="skill-map-end"><span>人工复核</span><span>保留判断与操作边界</span></div></div><span class="stamp">三个工具 · 正式在用</span></div></a><div class="project-info"><div class="mini-meta"><span>字节经历 / AI 工作流</span><span>3 个 Skill</span></div><h3 style="margin-top:10px">一线提效的 Skill 工作流</h3><p>音乐人确权邮件、VoC / TTS 反馈打标、视频工单回扫：把重复步骤做成可复核的自动化，三个场景均已投入使用。</p><div class="tags"><span class="tag sage">流程编排</span><span class="tag orange">人工复核</span></div><div class="button-row"><a class="button small" href="#experience/skills"><span>查看三个 Skill</span></a><a class="button small" href="#experience"><span>进入字节经历</span></a></div></div></article></div></section>
@@ -843,7 +1677,7 @@
 </div></div></section>
 <div class="byte-next"><div class="byte-next-inner">
       <div class="byte-next-label"><span>下一段实习经历</span></div>
-      <a class="byte-next-card" href="original.html#meituan" target="_blank" rel="noopener noreferrer">
+      <a class="byte-next-card" href="#experience/meituan">
         <div>
           <div class="work-title"><span>美团</span></div>
           <div class="work-sub"><span>AI 大模型平台运营实习</span></div>
@@ -870,6 +1704,408 @@
 </div></div></div></section>
 <!-- ===== 关于与本次未改动范围 ===== -->
 <section id="about-view" class="view" hidden></section>
+<section class="view" id="legacy-experience-view" hidden><div id="page-meituan" class="page">
+<svg width="0" height="0" style="position:absolute;">
+  <defs>
+    <filter id="legacy-hand-draw">
+      <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="3" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+
+  <div class="detail-hero">
+    <div class="detail-hero-inner">
+      <button class="back-btn" onclick="location.hash='#home'"><span class="back-arrow">←</span> 返回首页</button>
+      <div class="detail-title">美团<span class="detail-subtitle-small">· FRIDAY团队</span></div>
+      <div class="detail-quote" style="white-space:normal;overflow:visible;animation:none;width:auto;">负责B端大模型应用平台日常运营，深度参与AI产品迭代全流程。<br>Agent召回率从48.6%跃升至97%，答案准确率达86%。</div>
+      <div class="meta-row">
+        <span class="meta-pill">大模型平台运营实习生</span>
+        <span class="meta-pill">核心本地商业基础研发平台</span>
+        <span class="meta-date">2026.01 — 2026.04</span>
+      </div>
+      <div class="hero-sticker-r">
+        <div style="background:var(--yellow);border-radius:4px;padding:10px 14px;font-family:'Space Mono',monospace;font-size:11px;color:var(--yellow-dark);transform:rotate(2.5deg);line-height:1.6;box-shadow:2px 3px 0 rgba(0,0,0,.07);">Agent 召回率<br>↑ 48.6% → 97%</div>
+        <div style="border:2px solid var(--green);border-radius:30px;padding:4px 14px;font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--green);font-family:'Space Mono',monospace;transform:rotate(-4deg);margin-top:4px;">大模型平台运营</div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+
+    <!-- 01 问题定位 -->
+    <div class="detail-section">
+      <div class="detail-section-inner">
+        <div class="sec-num">
+          <div class="sec-num-circle">01</div>
+        </div>
+        <div>
+          <div class="sec-step-label">问题定位：业务答疑效率瓶颈</div>
+          <p class="sec-body">覆盖外卖、酒旅、客服等多个业务团队的内部 AI 答疑 Agent，业务工单重复率高、人力消耗巨大。每周收集、分类、处理约 <strong>60 条</strong>用户反馈，覆盖三类核心问题类型。</p>
+          <div class="cat-cards">
+            <div class="cat-card" data-num="TYPE 01">运营咨询</div>
+            <div class="cat-card" data-num="TYPE 02">产品需求</div>
+            <div class="cat-card" data-num="TYPE 03">技术问题</div>
+          </div>
+          <div style="margin-top:16px;display:inline-block;background:var(--yellow);border-radius:4px;padding:6px 12px;font-family:'Space Mono',monospace;font-size:11px;color:var(--yellow-dark);transform:rotate(-1deg);">60条/周 · 持续跟进</div>
+          <div class="mt-problem-stat">
+            <div class="mt-problem-num">48.6%</div>
+            <div class="mt-problem-desc">Agent 首轮测试召回率<br>超过半数用户问题无法得到有效回答</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02 评估分析 -->
+    <div class="detail-section">
+      <div class="detail-section-inner">
+        <div class="sec-num">
+          <div class="sec-num-circle">02</div>
+        </div>
+        <div>
+          <div class="sec-step-label">评估分析：构建测评集 · 定位知识盲区</div>
+          <p class="sec-body">基于历史工单构建 <strong>100 条 query 测评集</strong>，人工逐条标注输出结果，持续分析 Bad Case，定位知识库覆盖盲区与回答偏差。</p>
+          <div class="metric-tags">
+            <span class="metric-tag">知识库覆盖不全</span>
+            <span class="metric-tag">语义表达单一</span>
+            <span class="metric-tag">回答质量参差</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03 优化迭代 -->
+    <div class="detail-section">
+      <div class="detail-section-inner">
+        <div class="sec-num">
+          <div class="sec-num-circle">03</div>
+        </div>
+        <div>
+          <div class="sec-step-label">优化迭代：知识库重构与文档体系梳理</div>
+          <div class="mt-opt-cards">
+            <div class="mt-opt-card">
+              <div class="mt-opt-card-num">① 覆盖不全</div>
+              <div class="mt-opt-card-desc">补充高频未命中 query，扩充知识库覆盖范围</div>
+            </div>
+            <div class="mt-opt-card">
+              <div class="mt-opt-card-num">② 语义单一</div>
+              <div class="mt-opt-card-desc">增加相近语义表达，覆盖用户真实提问习惯</div>
+            </div>
+            <div class="mt-opt-card">
+              <div class="mt-opt-card-num">③ 质量参差</div>
+              <div class="mt-opt-card-desc">重构知识库颗粒度与文档结构，提升回答准确率</div>
+            </div>
+                      </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 结果验证 -->
+    <div class="detail-section" data-animate="meituan">
+      <div class="detail-section-inner">
+        <div class="sec-num">
+          <div class="sec-num-circle">04</div>
+        </div>
+        <div style="width:100%;">
+          <div class="sec-step-label">结果验证：核心指标跃升</div>
+          <div class="stat-before-after" style="max-width:100%;">
+            <div class="stat-panel before">
+              <div class="stat-label-small">优化前</div>
+              <div class="stat-big-num">48.6%</div>
+              <div class="stat-sub-text">Agent 召回率</div>
+            </div>
+            <div class="stat-divider">
+              <svg width="64" height="52" viewBox="0 0 64 52" fill="none">
+                <path d="M4 48 C14 46 22 32 34 20 C42 12 52 8 58 6" stroke="#c8b89a" stroke-width="4" stroke-linecap="round" fill="none"/>
+                <path d="M47 4 L58 6 L56 17" stroke="#c8b89a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              <div class="stat-growth-badge">+48.4pp</div>
+            </div>
+            <div class="stat-panel after">
+              <div class="stat-label-small">优化后</div>
+              <div class="stat-big-num" id="count-recall" data-byte-from="48.6" data-byte-to="97" data-byte-suffix="%" data-byte-format="trim" aria-label="优化后Agent召回率97%">97%</div>
+              <div class="stat-sub-text">Agent 召回率</div>
+            </div>
+          </div>
+          <div class="result-subs">
+            <div class="result-sub">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="vertical-align:-2px;margin-right:5px;">
+                <polyline points="1,11 5,6 8,8 13,2" stroke="#8a7c2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+                <polyline points="10,2 13,2 13,5" stroke="#8a7c2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              </svg>
+              答案准确率 86%
+            </div>
+            <div class="result-sub">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" style="vertical-align:-2px;margin-right:5px;">
+                <rect x="1" y="8" width="3" height="5" rx="1" fill="#8a7c2a"/>
+                <rect x="5.5" y="5" width="3" height="8" rx="1" fill="#8a7c2a"/>
+                <rect x="10" y="2" width="3" height="11" rx="1" fill="#8a7c2a"/>
+              </svg>
+              每周处理工单 60 条
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05 沉淀复盘 -->
+    <div class="detail-section">
+      <div class="detail-section-inner">
+        <div class="sec-num">
+          <div class="sec-num-circle">05</div>
+        </div>
+        <div>
+          <div class="sec-step-label">沉淀复盘：内容沉淀与上线成果</div>
+          <div class="mt-insight-quote">"每周处理 60+条工单，用户不是在问功能怎么用，而是在问'我这个业务场景能不能跑通'。后来做 Agent 优化的时候回头看，才发现这两件事其实是同一个问题。知识库里确实有答案，但文档是站在产品角度写的，用户是站在自己业务角度问的，表述对不上。把几条高频问答换成用户的说法重写之后，命中率提升很明显。"</div>
+          <div class="settle-rows" style="margin-top:20px;">
+            <div class="settle-row">
+              <span class="s-green-inline">✓ 已上线</span>
+              「批量删除 AppID」需求已上线
+            </div>
+            <div class="settle-row">
+              <span class="s-green-inline">✓ 已输出</span>
+              《FRIDAY 控制台使用手册》共 10 篇
+            </div>
+            <div class="settle-row">
+              <span class="s-green-inline">✓ 已搭建</span>
+              <span class="s-inline" style="margin:0 4px;">CatClaw</span> 自动化 skill，将周报数据更新从人工转为 AI 驱动
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 下一段实习经历 -->
+  <div style="background:var(--bg2);border-top:.5px solid var(--line);">
+    <div style="max-width:var(--max-w);margin:0 auto;padding:40px 32px 48px;">
+      <div style="font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.2em;color:var(--ink3);text-transform:uppercase;margin-bottom:20px;">下一段实习经历</div>
+      <button onclick="location.hash='#experience/36kr'"
+        style="display:flex;align-items:center;justify-content:space-between;gap:24px;width:100%;background:var(--bg);border:.5px solid var(--line);border-radius:12px;padding:24px 28px;cursor:pointer;text-align:left;box-shadow:0 2px 12px rgba(0,0,0,.06);transition:box-shadow .2s,transform .2s;"
+        onmouseenter="this.style.boxShadow='0 6px 24px rgba(0,0,0,.12)';this.style.transform='translateY(-2px)'"
+        onmouseleave="this.style.boxShadow='0 2px 12px rgba(0,0,0,.06)';this.style.transform='translateY(0)'">
+        <div>
+          <div style="font-family:'EB Garamond',serif;font-size:22px;color:var(--ink);font-weight:400;line-height:1.2;margin-bottom:8px;">36氪</div>
+          <div style="font-size:15px;color:var(--ink3);font-family:'Space Mono',monospace;letter-spacing:.04em;">AI 资讯研究与产品运营实习</div>
+          <div style="display:flex;gap:8px;margin-top:12px;">
+            <span style="background:var(--yellow);color:var(--yellow-dark);font-family:'Space Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;">内容产品化</span>
+            <span style="background:var(--yellow);color:var(--yellow-dark);font-family:'Space Mono',monospace;font-size:11px;padding:3px 8px;border-radius:3px;">阅读量 ×44—×80</span>
+          </div>
+        </div>
+        <div style="font-size:22px;color:var(--tan);flex-shrink:0;font-family:'EB Garamond',serif;">→</div>
+      </button>
+    </div>
+  </div>
+
+</div><div id="page-36kr" class="page">
+  <div class="detail-hero">
+    <div class="detail-hero-inner">
+      <button class="back-btn" onclick="location.hash='#home'"><span class="back-arrow">←</span> 返回首页</button>
+      <div class="detail-title">36氪</div>
+      <div class="detail-quote">「将团队负责的公众号作为"内容产品"进行体系化打磨，以提升数据指标为核心目标」</div>
+      <div class="meta-row">
+        <span class="meta-pill">AI资讯研究与产品运营实习生</span>
+        <span class="meta-date">2025.07 — 2025.12</span>
+      </div>
+      <div class="hero-sticker-r">
+        <div style="background:var(--yellow);border-radius:4px;padding:10px 14px;font-family:'Space Mono',monospace;font-size:11px;color:var(--yellow-dark);transform:rotate(-2deg);line-height:1.6;box-shadow:2px 3px 0 rgba(0,0,0,.07);">阅读量<br>×44 — ×80</div>
+        <div style="background:#dce8f5;border-radius:4px;padding:6px 12px;font-size:11px;font-weight:500;color:#3a6ea5;transform:rotate(2.5deg);margin-top:6px;">内容产品化 · 体系化运营</div>
+      </div>
+    </div>
+  </div>
+  <div class="detail-body">
+    <div class="detail-section">
+      <div class="detail-section-inner">
+        <div class="sec-num"><div class="sec-num-circle">01</div></div>
+        <div>
+          <div class="sec-step-label">发现问题：数据复盘 · 发现内容瓶颈</div>
+          <p class="sec-body">复盘 <strong>7篇</strong> 内容数据，发现工具测评类内容阅读量低、传播路径短。读者更关注与自身生活相关的热点 AI 话题。</p>
+        </div>
+      </div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-inner">
+        <div class="sec-num"><div class="sec-num-circle">02</div></div>
+        <div style="width:100%;">
+          <div class="sec-step-label">策略迭代：内容定位转型</div>
+
+          <!-- 问题→洞察→转型 思路链 -->
+          <div class="strategy-flow">
+            <div class="strategy-node problem">
+              <div class="sn-tag">现状诊断</div>
+              <div class="sn-title">工具测评</div>
+              <div class="sn-body">阅读量低，传播路径短，难以触达圈外读者</div>
+            </div>
+            <div class="strategy-arrow">
+              <svg width="36" height="16" viewBox="0 0 36 16" fill="none">
+                <path d="M0 8h30M24 2l8 6-8 6" stroke="var(--tan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="sa-label">洞察转化</span>
+            </div>
+            <div class="strategy-node insight">
+              <div class="sn-tag">用户洞察</div>
+              <div class="sn-title">关注热点 AI 话题</div>
+              <div class="sn-body">读者更在意与自身生活交叉的 AI 场景，而非工具本身</div>
+            </div>
+            <div class="strategy-arrow">
+              <svg width="36" height="16" viewBox="0 0 36 16" fill="none">
+                <path d="M0 8h30M24 2l8 6-8 6" stroke="var(--tan)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="sa-label">策略转型</span>
+            </div>
+            <div class="strategy-node solution">
+              <div class="sn-tag">新定位</div>
+              <div class="sn-title">热点素材写作</div>
+              <div class="sn-body">以共鸣 + 实用 + 深度三轴驱动内容选题</div>
+            </div>
+          </div>
+
+          <!-- 三个方向 -->
+          <div class="strategy-dirs">
+            <div class="strategy-dir">
+              <div class="sd-num">01</div>
+              <div class="sd-content">
+                <div class="sd-title">热点话题 <span class="sd-tag">能引起共鸣的话题</span></div>
+                <div class="sd-body">找到普通人与 AI 生活的交叉点，让读者产生「这说的就是我」的分享欲</div>
+                <div class="sd-signal">↑ 传播深度</div>
+              </div>
+            </div>
+            <div class="strategy-dir">
+              <div class="sd-num">02</div>
+              <div class="sd-content">
+                <div class="sd-title">降低门槛 <span class="sd-tag">简单实用</span></div>
+                <div class="sd-body">策划「小白速成」「3步学会用AI做X」等低门槛选题，拓宽受众边界</div>
+                <div class="sd-signal">↑ 受众宽度</div>
+              </div>
+            </div>
+            <div class="strategy-dir">
+              <div class="sd-num">03</div>
+              <div class="sd-content">
+                <div class="sd-title">深度内容 <span class="sd-tag">挖掘有价值的内容</span></div>
+                <div class="sd-body">发掘 AI 领域人物，做深度人物访谈与译稿。不做仅浮于表面的浅层内容</div>
+                <div class="sd-signal">↑ 内容权威性</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="detail-section" data-animate="36kr">
+      <div class="detail-section-inner">
+        <div class="sec-num"><div class="sec-num-circle">03</div></div>
+        <div>
+          <div class="sec-step-label">成果：独立策划撰写多篇内容，阅读量增长 44-80 倍</div>
+          <p class="sec-body" style="margin-bottom:20px;">文章经 36氪、后浪研究所、36氪PRO 公司大号转载，曝光量及互动指标进一步提升。</p>
+          <!-- 左数据 / 右配图 逐行对齐 -->
+          <div class="kr-result-wrap" style="position:relative;">
+          
+          <div class="kr-new-grid">
+            <!-- LEFT: data stack -->
+            <div class="kr-new-left">
+              <div class="kr-charts">
+                <div class="kr-chart-item"><div class="kr-chart-item" style="border-bottom:none;padding-bottom:0;">
+                <div class="kr-chart-header">
+                  <span class="kr-chart-title">流浪汉骗局</span>
+                  <span class="kr-chart-mult">×80倍</span>
+                </div>
+                <div class="kr-bar-pair">
+                  <div class="kr-bar-row-item">
+                    <span class="kr-bar-row-label">自有</span>
+                    <div class="kr-bar-track-h"><div class="kr-bar-fill-h before" data-w="1.3"></div></div>
+                    <span class="kr-bar-val">380</span>
+                  </div>
+                  <div class="kr-bar-row-item">
+                    <span class="kr-bar-row-label">累计</span>
+                    <div class="kr-bar-track-h"><div class="kr-bar-fill-h after" data-w="100" style="background:linear-gradient(90deg, #e85a40 0%, rgba(232,90,64,0.2) 100%);"></div></div>
+                    <span class="kr-bar-val" style="color:#7a3040;font-weight:600;"><span id="count-wz1" data-byte-from="380" data-byte-to="30000" data-byte-format="integer" aria-label="累计阅读量30000以上">30,000</span>+</span>
+                  </div>
+                </div>
+                <div class="kr-chart-tags"><span class="badge-repost">36氪 转载</span></div>
+              </div>
+                </div>
+                <div class="kr-chart-item"><div class="kr-chart-item" style="border-bottom:none;padding-bottom:0;">
+                <div class="kr-chart-header">
+                  <span class="kr-chart-title">把龙做成菜</span>
+                  <span class="kr-chart-mult">×44倍</span>
+                </div>
+                <div class="kr-bar-pair">
+                  <div class="kr-bar-row-item">
+                    <span class="kr-bar-row-label">自有</span>
+                    <div class="kr-bar-track-h"><div class="kr-bar-fill-h before" data-w="2.2"></div></div>
+                    <span class="kr-bar-val">651</span>
+                  </div>
+                  <div class="kr-bar-row-item">
+                    <span class="kr-bar-row-label">累计</span>
+                    <div class="kr-bar-track-h"><div class="kr-bar-fill-h after" data-w="97" style="background:linear-gradient(90deg, #e85a40 0%, rgba(232,90,64,0.2) 100%);"></div></div>
+                    <span class="kr-bar-val" style="color:#7a3040;font-weight:600;"><span id="count-wz2" data-byte-from="651" data-byte-to="29000" data-byte-format="integer" aria-label="累计阅读量29000以上">29,000</span>+</span>
+                  </div>
+                </div>
+                <div class="kr-chart-tags"><span class="badge-repost">36氪 · 后浪 · PRO 转载</span></div>
+              </div>
+                </div>
+                <div class="kr-chart-item"><div class="kr-chart-item" style="border-bottom:none;padding-bottom:0;">
+                <div class="kr-chart-header">
+                  <span class="kr-chart-title">扎克伯格眼镜</span>
+                  <span class="kr-chart-mult blue">首发直投</span>
+                </div>
+                <div class="kr-bar-pair">
+                  <div class="kr-bar-row-item">
+                    <span class="kr-bar-row-label">阅读</span>
+                    <div class="kr-bar-track-h"><div class="kr-bar-fill-h single" data-w="40" style="background:linear-gradient(90deg, #e85a40 0%, rgba(232,90,64,0.2) 100%);"></div></div>
+                    <span class="kr-bar-val" style="color:#7a3040;font-weight:600;"><span id="count-wz3">12,000</span></span>
+                  </div>
+                </div>
+                <div class="kr-chart-tags"><span class="badge-repost">直发36氪</span></div>
+              </div>
+                </div>
+              </div>
+              
+            </div>
+            <!-- RIGHT: MacBook -->
+            <div class="kr-new-right">
+              <div class="mac-wrap">
+                <div class="mac-body">
+                  <div class="mac-dots">
+                    <div class="mac-dot" style="background:#FF5F57;"></div>
+                    <div class="mac-dot" style="background:#FEBC2E;"></div>
+                    <div class="mac-dot" style="background:#28C840;"></div>
+                  </div>
+                  <div class="mac-addr">mp.weixin.qq.com</div>
+                  <div class="mac-content">
+                    <div class="wx-card" onclick="window.open('https://mp.weixin.qq.com/s/FxL-NCFZNyqN-2z-MRACgg?scene=1&click_id=12','_blank')">
+                <div class="wx-img" style="background:none;padding:0;overflow:hidden;"><img src="images/b64-photo-2.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy"></div>
+                <div class="wx-body">
+                  <div class="wx-title">我用AI生成流浪汉骗我爸，结果他摇来了特警</div>
+                  <div class="wx-meta"><span class="wx-tag">热点</span><span class="wx-tag">社会</span><span class="wx-data">阅读量 ×80倍 | 36氪转载</span></div>
+                </div>
+              </div>
+                    <div class="wx-card" onclick="window.open('https://mp.weixin.qq.com/s/067xuMpvz0SYNAS8R2cQmw?scene=1&click_id=11','_blank')">
+                <div class="wx-img" style="background:none;padding:0;overflow:hidden;"><img src="images/b64-photo-3.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy"></div>
+                <div class="wx-body">
+                  <div class="wx-title">把龙做成菜，一个会计是怎么用AI做出740万播放的视频的？</div>
+                  <div class="wx-meta"><span class="wx-tag">创意</span><span class="wx-tag">Midjourney</span><span class="wx-data">×44倍 | 36氪、后浪、PRO</span></div>
+                </div>
+              </div>
+                    <div class="wx-card" onclick="window.open('https://mp.weixin.qq.com/s/wv7ZjdN5yRhhudW4wmr0PQ','_blank')">
+                <div class="wx-img" style="background:none;padding:0;overflow:hidden;"><img src="images/b64-photo-4.jpg" style="width:100%;height:100%;object-fit:cover;display:block;" loading="lazy"></div>
+                <div class="wx-body">
+                  <div class="wx-title">扎克伯格聊新款智能眼镜：干掉手机？神经腕带才是真的「疯狂」</div>
+                  <div class="wx-meta"><span class="wx-tag">前沿</span><span class="wx-tag">硬件</span><span class="wx-data">直发36氪 · 1.2万阅读</span></div>
+                </div>
+              </div>
+                  </div>
+                </div>
+                <div class="mac-foot"></div>
+                <div class="mac-stand"></div>
+              </div>
+            </div>
+          </div>
+          </div><!-- /kr-result-wrap -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
 </main><footer class="site-footer original-footer"><div class="footer-inner"><span>DU XUEYING · 2026</span><span>AI产品 · 运营</span></div></footer>
 <div class="full-demo" id="full-demo" hidden><header class="fullbar"><span id="full-label">爆款书籍洞察 · 全屏模拟原型</span><div style="display:flex;gap:8px"><button class="button small" id="reset-full"><span>回到总览</span></button><button class="button small" id="close-full"><span>关闭 / 返回案例</span></button></div></header><iframe id="full-frame" title="全屏爆款书籍洞察模拟原型" sandbox="allow-scripts allow-downloads"></iframe></div>
 <div class="modal" id="modal" hidden><section class="modal-inner" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-top"><h2 id="modal-title"></h2><button id="close-modal" aria-label="关闭说明"><span>×</span></button></div><div class="modal-body" id="modal-body"></div></section></div><div class="toast" id="toast" role="status" hidden></div>
@@ -880,7 +2116,7 @@ const decodeDemo=()=>new TextDecoder().decode(Uint8Array.from(atob(EMBED_DEMO_BA
 const decodeAudio=()=>new TextDecoder().decode(Uint8Array.from(atob(AUDIO_DEMO_BASE64),c=>c.charCodeAt(0)));
 const $=id=>document.getElementById(id);const escapeHTML=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const state={view:'home',caseType:null,path:'overview',filter:'all',frameReady:false,audioReady:false};let modalFocus=null,fullFocus=null,toastTimer;
-const SITE_URL='original.html';
+const SITE_URL='#home';
 function demoSource(path='overview'){const child=decodeDemo();const start=path==='overview'?'#overview':'#book/DEMO-B0002';return child.replace('</head>',`<script>location.hash=${JSON.stringify(start)};<\/script></head>`)}
 function loadDemo(path='overview'){state.path=path;$('frame-placeholder').hidden=false;$('inline-demo').srcdoc=demoSource(path);$('demo-label').textContent=path==='overview'?'内容运营洞察 / 总览模拟 Demo':path==='report'?'内容运营洞察 / 点击右上角生成数据报告':'内容运营洞察 / 单书详情与观点下钻';document.querySelectorAll('[data-path]').forEach(x=>x.classList.toggle('active',x.dataset.path===path));}
 $('inline-demo').addEventListener('load',()=>{if($('inline-demo').getAttribute('srcdoc')){state.frameReady=true;$('frame-placeholder').hidden=true}});
@@ -888,7 +2124,36 @@ function openFull(path=state.path){fullFocus=document.activeElement;const audio=
 function closeFull(){$('full-demo').hidden=true;$('full-frame').srcdoc='';document.body.style.overflow='';fullFocus?.focus?.()}
 function loadAudioDemo(){state.audioReady=true;$('audio-placeholder').hidden=false;$('audio-frame').srcdoc=decodeAudio()};
 $('audio-frame').addEventListener('load',()=>{$('audio-placeholder').hidden=true});
-function route(){const hash=location.hash.slice(1)||'home';const audio=hash==='case/audio'||hash.startsWith('case/audio/')||hash.startsWith('audio-');const view=audio||hash.startsWith('case/books')?'case':(hash==='experience'||hash.startsWith('experience/'))?'experience':'home';const caseType=audio?'audio':'books';const changed=state.view!==view||(view==='case'&&state.caseType!==caseType);state.view=view;state.caseType=caseType;['home','experience','case','about'].forEach(x=>$(x+'-view').hidden=x!==view||(x==='case'&&audio));$('audio-case-view').hidden=!(view==='case'&&audio);document.querySelectorAll('[data-nav]').forEach(x=>x.classList.toggle('active',view==='experience'&&x.dataset.nav==='experience'||view==='case'&&x.dataset.nav==='works'||hash===x.dataset.nav));if(view==='case'){if(audio){if(!state.audioReady)loadAudioDemo()}else if(!state.frameReady)loadDemo();const section=audio?(hash.startsWith('audio-')?hash:hash.split('/')[2]):hash.split('/')[2];if(section){setTimeout(()=>$(section)?.scrollIntoView({behavior:'instant',block:'start'}),50)}else if(changed)window.scrollTo(0,0)}else if(view==='experience'){const section=hash.split('/')[1];if(section==='skills'){setTimeout(()=>{const tabBtn=document.querySelector('[data-filter="skill"]');tabBtn?.click();$('collection')?.scrollIntoView({behavior:'instant',block:'start'})},80)}else if(section){setTimeout(()=>$(section)?.scrollIntoView({behavior:'instant',block:'start'}),60)}else if(changed)window.scrollTo(0,0)}else if(hash==='about'){setTimeout(()=>$('section-contact')?.scrollIntoView({behavior:'instant',block:'start'}),40)}else if(['works','lab','experiences','featured','playground'].includes(hash)){setTimeout(()=>$(hash==='works'?'featured':hash==='lab'?'playground':hash)?.scrollIntoView({behavior:'instant',block:'start'}),40)}else if(changed||hash==='home')window.scrollTo(0,0);document.title=view==='case'?(audio?'有声书外部舆情案例 · DU XUEYING':'爆款书籍洞察案例 · DU XUEYING'):view==='experience'?'字节经历与作品 · DU XUEYING':'DU XUEYING · AI 产品与运营作品集'}
+function route(){
+ const raw=location.hash.slice(1)||'home';
+ const aliases={bytedance:'experience',meituan:'experience/meituan','36kr':'experience/36kr'};
+ const hash=aliases[raw]||raw;
+ const legacyId=hash==='experience/meituan'?'meituan':hash==='experience/36kr'?'36kr':null;
+ const audio=hash==='case/audio'||hash.startsWith('case/audio/')||hash.startsWith('audio-');
+ const view=legacyId?'legacy-experience':audio||hash.startsWith('case/books')?'case':(hash==='experience'||hash.startsWith('experience/'))?'experience':'home';
+ const caseType=audio?'audio':'books';
+ const changed=state.view!==view||(view==='case'&&state.caseType!==caseType)||(legacyId&&state.legacyId!==legacyId);
+ state.view=view;state.caseType=caseType;state.legacyId=legacyId;
+ if(!$('modal').hidden)closeModal();if(!$('full-demo').hidden)closeFull();
+ ['home','experience','case','about','legacy-experience'].forEach(x=>$(x+'-view').hidden=x!==view||(x==='case'&&audio));
+ $('audio-case-view').hidden=!(view==='case'&&audio);
+ document.querySelectorAll('#legacy-experience-view > .page').forEach(x=>x.classList.toggle('active',x.id==='page-'+legacyId));
+ document.querySelectorAll('[data-nav]').forEach(x=>{const active=(view==='experience'||view==='legacy-experience')&&x.dataset.nav==='experience'||view==='case'&&x.dataset.nav==='works'||hash===x.dataset.nav;x.classList.toggle('active',active);if(active)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});
+ if(view==='case'){
+  if(audio){if(!state.audioReady)loadAudioDemo()}else if(!state.frameReady)loadDemo();
+  const section=audio?(hash.startsWith('audio-')?hash:hash.split('/')[2]):hash.split('/')[2];
+  if(section)setTimeout(()=>$(section)?.scrollIntoView({behavior:'instant',block:'start'}),50);else if(changed)window.scrollTo(0,0);
+ }else if(view==='experience'){
+  const section=hash.split('/')[1];
+  if(section==='skills')setTimeout(()=>{document.querySelector('[data-filter="skill"]')?.click();$('collection')?.scrollIntoView({behavior:'instant',block:'start'})},80);
+  else if(section)setTimeout(()=>$(section)?.scrollIntoView({behavior:'instant',block:'start'}),60);else if(changed)window.scrollTo(0,0);
+ }else if(view==='legacy-experience'){if(changed)window.scrollTo(0,0)}
+ else if(hash==='about')setTimeout(()=>$('section-contact')?.scrollIntoView({behavior:'instant',block:'start'}),40);
+ else if(['works','lab','experiences','featured','playground'].includes(hash))setTimeout(()=>$(hash==='works'?'featured':hash==='lab'?'playground':hash)?.scrollIntoView({behavior:'instant',block:'start'}),40);
+ else if(changed||hash==='home')window.scrollTo(0,0);
+ document.title=legacyId?(legacyId==='meituan'?'美团经历':'36氪经历')+' · DU XUEYING':view==='case'?(audio?'有声书外部舆情案例 · DU XUEYING':'爆款书籍洞察案例 · DU XUEYING'):view==='experience'?'字节经历与作品 · DU XUEYING':'DU XUEYING · AI 产品与运营作品集';
+}
+
 function notify(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,2800)}
 function sourceLink(text='沿用现有个人站内容'){return `<p><a class="source" href="${SITE_URL}" target="_blank" rel="noopener noreferrer">${text}</a></p>`}
 const VISUAL_CASES={
@@ -898,14 +2163,14 @@ skillVoc:{audience:'一线 / 二线 · 听书反馈',status:'正式在用',quest
 skillVideo:{audience:'一线 · 视频作者申诉',status:'正式在用',question:'工单状态与催办记录分散，容易遗漏或重复跟进',problems:['信息需要反复查','时效依赖人工核对','催办可能重复'],steps:[['读取最新规则','规则 × 表格 × 排班','每次重新读取，不复用旧清单或旧排班。','自动'],['扫描待办','逐行检查记录','空值按行报告，不自动填补；当日已有回扫备注的记录跳过。','自动'],['核对时效','状态 × 备注 × 24/72h','对照工单状态、历史备注及业务时效，区分待跟进与异常。','自动'],['输出清单','结论与阻塞原因','工具输出跟进清单与异常；涉及备注写入时，须由人明确授权并回查日志。','自动']],gate:'当天已回扫？',left:['已有记录','跳过，避免重复跟进'],right:['尚未回扫','核对状态与时效'],output:'集中看到待跟进项与异常',outputSub:'跟进结论 + 阻塞原因，保留人工处理边界',footer:'已投入使用，暂不展示未经统计的提效收益',safe:'默认只读 · 不自动批量触达'}
 };
 function visualCase(id){const d=VISUAL_CASES[id];return `<div class="viz"><div class="viz-meta"><span class="tag sage">${d.status}</span><span>${d.audience}</span></div>${d.context?`<div class="viz-context"><span>${d.context}</span></div>`:''}<div class="viz-question"><span class="q-mark" aria-hidden="true">?</span><strong><span>${d.question}</span></strong></div><div class="viz-problems">${d.problems.map(x=>`<span>${x}</span>`).join('')}</div><div class="viz-heading"><span>${id==='strategy'?'我的推进路径':'处理流程'}</span><div class="viz-legend"><span><i></i>${id==='strategy'?'分析与方案':'工具处理'}</span><span><i class="human"></i>${id==='strategy'?'验证':'人工判断'}</span></div></div><div class="viz-steps" aria-label="流程图">${d.steps.map(([title,sub,note,type],i)=>`<details class="viz-step ${type==='人工'||type==='验证'?'human':''}"><summary><span class="step-top"><span class="step-num">0${i+1}</span><span class="step-type">${type}</span></span><b><span>${title}</span></b><small><span>${sub}</span></small><span class="step-more">点击查看节点 ＋</span></summary><span class="node-note">${note}</span></details>`).join('')}</div>${d.branches?`<div class="viz-heading"><span>三项策略设计</span></div><div class="viz-strategies">${d.branches.map(([title,sub])=>`<div class="viz-strategy"><b><span>${title}</span></b><small><span>${sub}</span></small></div>`).join('')}</div>`:`<div class="viz-branch" aria-label="关键判断分支"><div class="viz-branch-result left"><span class="no">${d.left[0]}</span><span>${d.left[1]}</span></div><div class="viz-gate"><span>${d.gate}</span></div><div class="viz-branch-result"><span class="yes">${d.right[0]}</span><span>${d.right[1]}</span></div></div>`}<div class="viz-heading"><span>交付与价值</span></div><div class="viz-output"><div><b><span>${d.output}</span></b><small><span>${d.outputSub}</span></small></div>${d.metric?`<div class="viz-result-metric"><div><span class="big before">${d.metric[0]}</span><span class="caption">人工处理 / 单封</span></div><span aria-hidden="true">→</span><div><span class="big">${d.metric[1]}</span><span class="caption">使用 Skill / 单封</span></div></div>`:''}</div><div class="viz-footer"><span>${d.footer}</span>${d.safe?`<span class="safe">${d.safe}</span>`:''}</div></div>`}
-const modals={workflow:{title:'三个 Skill 的共同原则',body:`<p>三个 Skill 服务的场景不同，但处理重复流程的方式一致：能自动化的部分交给脚本，需要判断的部分留给人。</p><h3>共同路径</h3><p>输入校验 → 规则生成候选 → 人工复核 → 受控输出。</p><h3>为什么不让 AI 直接做完</h3><ul><li>输入结构会变，先校验比事后补救便宜。</li><li>生成候选可以提速，但标签边界、收件人和催办对象仍需人确认。</li><li>不直接覆盖正式底表，出错时还有回看和纠正的空间。</li></ul><div class="rule">三个 Skill 均已投入实际使用。这里只说明设计原则，不展示内部脚本与业务数据。</div>`},skillMusic:{title:'确权邮件发送 Skill',body:`<div class="meta-row"><span class="tag sage">已复用</span><span>二线 / 音乐版权运营</span></div><h3>解决的问题</h3><p>批量版权确认邮件需要按音乐人合并歌曲、套用模板、建草稿并回填。逐封人工核对容易漏歌、混组或投错收件人。</p><h3>怎么做</h3><ul><li>先校验表头与列位，结构变化时直接中止。</li><li>按音乐人分组合并歌曲，拆批时不切断同一组。</li><li>生成统一格式的邮件草稿，人工确认后才回填。</li></ul><h3>结果</h3><p>单封人工处理从约 1 分钟降到 0.25 分钟，耗时降低 75%；按每周 213 封估算，约省 2.7 小时，并已复用到其他业务线。</p><div class="rule">只建草稿，不自动发送；表结构或歌曲清单不一致时不继续。</div>`},skillVoc:{title:'VoC / TTS 反馈打标',body:`<div class="meta-row"><span class="tag sage">正式在用</span><span>二线 / 番茄 VoC</span></div><h3>解决的问题</h3><p>反馈原声信息分散，一条反馈常包含多个问题，标签边界依赖人工经验，容易漏判或误判。</p><h3>怎么做</h3><ul><li>校验字段与 T-1 日期，异常数据单独提示。</li><li>以详情页真实原声优先，语义标签只作辅助。</li><li>一条反馈含多个问题时独立拆行，高价值只出候选。</li></ul><h3>边界</h3><p>二线保留标签边界与高价值终判；结果作为候选输出，不静默覆盖正式底表。标签口径从实际错例中持续补充。</p>`},skillVideo:{title:'视频工单回扫',body:`<div class="meta-row"><span class="tag sage">正式在用</span><span>一线 / 番茄视频申诉</span></div><h3>解决的问题</h3><p>审核不通过申诉的工单、审核结果、时效和催办记录分散，人工巡检容易重复催办或遗漏。</p><h3>怎么做</h3><ul><li>每次重新读取最新规则、表格和排班，不复用旧清单。</li><li>扫描待回扫记录，空值按行报告，不自动填补。</li><li>核对工单状态、历史备注与 24 / 72 小时时效，输出结论和阻塞原因。</li></ul><h3>边界</h3><p>默认只读巡检；当天已有回扫备注则跳过。单条备注写入需明确授权并回查日志，批量触达不自动执行。</p>`},strategy:{title:'业务策略案例：智能客服与邀评',body:`<p>沿用现有字节经历中的“策略建设—体验分析—需求设计—结果验证”主线，新增作品卡片作为入口。</p><h3>问题与需求</h3><p>智能邀评样本不足影响服务体验指标的稳定性，原站描述了退出确认、服务结束判断与单会话频控等需求梳理。</p><h3>当前展示</h3><p>保留原站完整策略案例，并提供产品方案流程图。</p>${sourceLink('查看原个人站中已有的完整经历')}`},meituan:{title:'美团 · 已有经历摘要',body:`<p>AI 大模型平台运营实习，方向为 Agent 优化与效果评估。</p><p>完整经历与效果评估见原版详情。</p>${sourceLink()}`},'36kr':{title:'36氪 · 已有经历摘要',body:`<p>AI 资讯研究与产品运营实习，方向为内容研究与内容产品化。</p><p>完整经历与内容作品见原版详情。</p>${sourceLink()}`},lab:{title:'试验场：设计与独立探索',body:`<h3>保留已有设计作品</h3><p>户外艺术展策划、植物染色装置与废弃光盘装置提案继续放在试验场，不与实习项目混杂。</p><h3>未来的 Coding 项目</h3><p>与业务经历无直接关系的个人工具、可视化和界面实验放在这里。每个作品用“问题、可体验功能、实现方式、反思”说明，不预先堆放空卡片。</p>${sourceLink()}`},info:{title:'作品集说明',body:`<p>本作品集记录实习经历、产品方案、工作流与可交互的模拟演示。</p><p>爆款书案例展示产品方案、交互设计、数据核验推进与豆包工作 AI Coding 过程。业务版本已接入真实数据并上线内部 VOC，个人职责与上线状态依据本人确认整理。作品集中的独立 Demo 使用模拟数据，不连接内部业务系统。</p><p>其他经历沿用现有站点摘要；</p><p>本作品集不包含内部真实数据、接口或凭证。书籍、用户、评论和画像仅用于交互演示；报告使用本地模板，不代表内部服务。除明确确认的上线交付外，不新增业务效果或提效数字。</p>${sourceLink('原个人站：经历与设计素材依据')}`}};
+const modals={workflow:{title:'三个 Skill 的共同原则',body:`<p>三个 Skill 服务的场景不同，但处理重复流程的方式一致：能自动化的部分交给脚本，需要判断的部分留给人。</p><h3>共同路径</h3><p>输入校验 → 规则生成候选 → 人工复核 → 受控输出。</p><h3>为什么不让 AI 直接做完</h3><ul><li>输入结构会变，先校验比事后补救便宜。</li><li>生成候选可以提速，但标签边界、收件人和催办对象仍需人确认。</li><li>不直接覆盖正式底表，出错时还有回看和纠正的空间。</li></ul><div class="rule">三个 Skill 均已投入实际使用。这里只说明设计原则，不展示内部脚本与业务数据。</div>`},skillMusic:{title:'确权邮件发送 Skill',body:`<div class="meta-row"><span class="tag sage">已复用</span><span>二线 / 音乐版权运营</span></div><h3>解决的问题</h3><p>批量版权确认邮件需要按音乐人合并歌曲、套用模板、建草稿并回填。逐封人工核对容易漏歌、混组或投错收件人。</p><h3>怎么做</h3><ul><li>先校验表头与列位，结构变化时直接中止。</li><li>按音乐人分组合并歌曲，拆批时不切断同一组。</li><li>生成统一格式的邮件草稿，人工确认后才回填。</li></ul><h3>结果</h3><p>单封人工处理从约 1 分钟降到 0.25 分钟，耗时降低 75%；按每周 213 封估算，约省 2.7 小时，并已复用到其他业务线。</p><div class="rule">只建草稿，不自动发送；表结构或歌曲清单不一致时不继续。</div>`},skillVoc:{title:'VoC / TTS 反馈打标',body:`<div class="meta-row"><span class="tag sage">正式在用</span><span>二线 / 番茄 VoC</span></div><h3>解决的问题</h3><p>反馈原声信息分散，一条反馈常包含多个问题，标签边界依赖人工经验，容易漏判或误判。</p><h3>怎么做</h3><ul><li>校验字段与 T-1 日期，异常数据单独提示。</li><li>以详情页真实原声优先，语义标签只作辅助。</li><li>一条反馈含多个问题时独立拆行，高价值只出候选。</li></ul><h3>边界</h3><p>二线保留标签边界与高价值终判；结果作为候选输出，不静默覆盖正式底表。标签口径从实际错例中持续补充。</p>`},skillVideo:{title:'视频工单回扫',body:`<div class="meta-row"><span class="tag sage">正式在用</span><span>一线 / 番茄视频申诉</span></div><h3>解决的问题</h3><p>审核不通过申诉的工单、审核结果、时效和催办记录分散，人工巡检容易重复催办或遗漏。</p><h3>怎么做</h3><ul><li>每次重新读取最新规则、表格和排班，不复用旧清单。</li><li>扫描待回扫记录，空值按行报告，不自动填补。</li><li>核对工单状态、历史备注与 24 / 72 小时时效，输出结论和阻塞原因。</li></ul><h3>边界</h3><p>默认只读巡检；当天已有回扫备注则跳过。单条备注写入需明确授权并回查日志，批量触达不自动执行。</p>`},strategy:{title:'业务策略案例：智能客服与邀评',body:`<p>沿用现有字节经历中的“策略建设—体验分析—需求设计—结果验证”主线，新增作品卡片作为入口。</p><h3>问题与需求</h3><p>智能邀评样本不足影响服务体验指标的稳定性，原站描述了退出确认、服务结束判断与单会话频控等需求梳理。</p><h3>当前展示</h3><p>保留原站完整策略案例，并提供产品方案流程图。</p>${sourceLink('查看原个人站中已有的完整经历')}`},lab:{title:'试验场：设计与独立探索',body:`<h3>保留已有设计作品</h3><p>户外艺术展策划、植物染色装置与废弃光盘装置提案继续放在试验场，不与实习项目混杂。</p><h3>未来的 Coding 项目</h3><p>与业务经历无直接关系的个人工具、可视化和界面实验放在这里。每个作品用“问题、可体验功能、实现方式、反思”说明，不预先堆放空卡片。</p>${sourceLink()}`},info:{title:'作品集说明',body:`<p>本作品集记录实习经历、产品方案、工作流与可交互的模拟演示。</p><p>爆款书案例展示产品方案、交互设计、数据核验推进与豆包工作 AI Coding 过程。业务版本已接入真实数据并上线内部 VOC，个人职责与上线状态依据本人确认整理。作品集中的独立 Demo 使用模拟数据，不连接内部业务系统。</p><p>其他经历沿用现有站点摘要；</p><p>本作品集不包含内部真实数据、接口或凭证。书籍、用户、评论和画像仅用于交互演示；报告使用本地模板，不代表内部服务。除明确确认的上线交付外，不新增业务效果或提效数字。</p>${sourceLink('原个人站：经历与设计素材依据')}`}};
 function openModal(id){const m=modals[id];if(!m)return;modalFocus=document.activeElement;const visual=!!VISUAL_CASES[id];$('modal').querySelector('.modal-inner').classList.toggle('visual-modal',visual);$('modal-title').textContent=m.title;$('modal-body').innerHTML=visual?visualCase(id):m.body;$('modal').hidden=false;document.body.style.overflow='hidden';$('close-modal').focus()}
 function closeModal(){$('modal').hidden=true;document.body.style.overflow='';modalFocus?.focus?.()}
 document.addEventListener('click',e=>{const b=e.target.closest('button,a,[data-modal]');if(!b)return;if(b.dataset.modal)e.preventDefault();if(b.dataset.demo)openFull(b.dataset.demo);if(b.dataset.path)loadDemo(b.dataset.path);if(b.dataset.flow){document.querySelectorAll('[data-flow]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});$('demo').scrollIntoView({block:'start',behavior:'instant'});loadDemo(b.dataset.flow==='overview'?'overview':b.dataset.flow==='report'?'report':'book');}if(b.dataset.filter){state.filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-selected',x===b?'true':'false')});document.querySelectorAll('[data-category]').forEach(x=>x.hidden=state.filter!=='all'&&x.dataset.category!==state.filter)}if(b.dataset.modal)openModal(b.dataset.modal);if(b.id==='inline-fullscreen'||b.id==='audio-fullscreen')openFull(state.view==='case'&&state.caseType==='audio'?'audio':state.path);if(b.id==='close-full')closeFull();if(b.id==='reset-full')$('full-frame').srcdoc=state.fullType==='audio'?decodeAudio():demoSource('overview');if(b.id==='close-modal')closeModal();if(b.id==='preview-info')openModal('info')});
 $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('modal').hidden)closeModal();else if(!$('full-demo').hidden)closeFull()}if(e.key==='Tab'&&!$('modal').hidden){const list=[...$('modal').querySelectorAll('button,a,summary')];if(e.shiftKey&&document.activeElement===list[0]){e.preventDefault();list[list.length-1].focus()}else if(!e.shiftKey&&document.activeElement===list[list.length-1]){e.preventDefault();list[0].focus()}}});document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-modal][role="button"]')){e.preventDefault();openModal(e.target.dataset.modal)}});window.addEventListener('hashchange',route);route();
 
 (function initInternshipDetailMotion(){
-  const pages=['bytedance'].map(id=>document.getElementById('page-'+id)).filter(Boolean);
+  const pages=['bytedance','meituan','36kr'].map(id=>document.getElementById('page-'+id)).filter(Boolean);
   const preference=window.matchMedia('(prefers-reduced-motion: reduce)');
   const states=[];
   let observer=null;
@@ -999,8 +2264,8 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()});
 })();
 
 
-window.addEventListener('hashchange',()=>{const byte=$('page-bytedance');byte?.classList.toggle('active',state.view==='experience');window.internshipDetailMotion?.onPageChange(state.view==='experience'?'bytedance':'none')});
-$('page-bytedance')?.classList.toggle('active',state.view==='experience');window.internshipDetailMotion?.onPageChange(state.view==='experience'?'bytedance':'none');
+window.addEventListener('hashchange',()=>{const byte=$('page-bytedance');byte?.classList.toggle('active',state.view==='experience');window.internshipDetailMotion?.onPageChange(state.view==='experience'?'bytedance':state.legacyId||'none')});
+$('page-bytedance')?.classList.toggle('active',state.view==='experience');window.internshipDetailMotion?.onPageChange(state.view==='experience'?'bytedance':state.legacyId||'none');
 </script><dialog class="pg-lightbox" id="pg-lightbox" aria-label="作品图片放大浏览">
   <div class="pg-lightbox-inner">
     <div class="pg-lightbox-toolbar"><span>作品细节</span><button type="button" class="pg-lightbox-button" id="pg-lightbox-close"><span>关闭 ×</span></button></div>
