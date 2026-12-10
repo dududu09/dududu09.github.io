@@ -1243,6 +1243,15 @@ body{font-family:var(--sans);font-size:var(--body-size);line-height:1.8}
 .case-head{padding:32px 0}.case-section{padding:28px 0}
 }
 @media(max-width:400px){.site-header .navlinks{gap:10px;font-size:11px}.site-header .brand{font-size:12px}}
+/* 首页恢复舒展的横向比例；详情正文仍沿用960px网格 */
+#home-view>.wrap{max-width:1140px}
+.site-header .nav-inner{max-width:1140px}
+#home-view .hero{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:48px}
+@media(min-width:901px){#home-view .hero-title-line{white-space:nowrap}#home-view .hero h1{font-size:clamp(44px,4.5vw,60px)}}
+@media(min-width:1450px){#home-view .hero h1{font-size:64px}}
+@media(min-width:621px) and (max-width:900px){#home-view .hero h1{font-size:clamp(30px,4.4vw,40px)}#home-view .hero-title-line{white-space:nowrap}#home-view .hero{gap:30px}}
+@media(max-width:620px){#home-view .hero{grid-template-columns:1fr;gap:20px}#home-view .hero h1{font-size:clamp(32px,8.4vw,43px)}#home-view .hero-title-line{white-space:normal}}
+
 </style></head><body>
 
 <header class="site-header"><div class="nav-inner"><a class="brand" href="#home"><span>DU XUEYING</span></a><nav class="navlinks" aria-label="主要导航"><a href="#experience" data-nav="experience"><span>实习经历</span></a><a href="#works" data-nav="works"><span>作品</span></a><a href="#lab" data-nav="lab"><span>试验场</span></a><a href="#about" data-nav="about"><span>联系我</span></a></nav></div></header>
@@ -1583,7 +1592,7 @@ body{font-family:var(--sans);font-size:var(--body-size);line-height:1.8}
       <div class="detail-section-inner">
         <div class="sec-num"><div class="sec-num-circle"><span>01</span></div></div>
         <div>
-          <div class="sec-step-label"><span>策略建设：0 到 1 搭建三条业务的智能客服</span></div>
+          <div class="sec-step-label"><span>策略建设：0 到 1 搭建三条业务的智能客服策略&amp;体验优化</span></div>
           <p class="sec-body">负责三条业务线的工作流搭建，以及各业务线标签场景下的知识库撰写；全场景升级 Harness 与模型，精细化构建 <strong>90+ 篇智能知识</strong>，作为智能客服的输入来源。</p>
           <div class="metric-tags">
             <span class="metric-tag">三条业务线</span><span class="metric-tag">工作流搭建</span><span class="metric-tag">知识库建设</span><span class="metric-tag">Harness 与模型升级</span>
